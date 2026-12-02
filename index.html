@@ -22,10 +22,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
   <style>
     :root {
       --bg-cream: #FBF9F5;
@@ -160,10 +156,11 @@
     .sync-badge {
       font-size: 0.66rem;
       font-weight: 700;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: #FEF3C7;
       color: #B45309;
+      cursor: pointer;
     }
 
     .sync-badge.live {
@@ -1527,16 +1524,18 @@
       <div class="header-row">
         <div class="brand-title-wrap">
           <div class="brand-badge">🎄</div>
-          <button class="event-title-btn" onclick="openEventModal()" title="Modifica titolo evento">
-            <h1 class="event-title">
-              <span id="header-event-title">Cena della Vigilia</span>
-              <span style="font-size: 0.8rem; opacity: 0.6;">✎</span>
-            </h1>
-            <span class="event-subtitle">
+          <div style="min-width: 0;">
+            <button class="event-title-btn" onclick="openEventModal()" title="Modifica titolo evento">
+              <h1 class="event-title">
+                <span id="header-event-title">Cena della Vigilia</span>
+                <span style="font-size: 0.8rem; opacity: 0.6;">✎</span>
+              </h1>
+            </button>
+            <div class="event-subtitle">
               <span id="header-event-subtitle">24 Dicembre • Tavolata in famiglia</span>
-              <span class="sync-badge" id="sync-status-badge">Connessione...</span>
-            </span>
-          </button>
+              <span class="sync-badge" id="sync-status-badge" onclick="forceCloudPull(true)" title="Tocca per sincronizzare ora">Connessione...</span>
+            </div>
+          </div>
         </div>
 
         <button class="presence-pill" onclick="switchTab('guests')" title="Vai alla tavolata">
@@ -1838,23 +1837,10 @@
 
   <script>
     /* ==========================================================
-       0. CONFIGURAZIONE FIREBASE (natale-tavolata-2026)
+       0. ENDPOINT REST DIRETTO FIREBASE (natale-tavolata-2026)
        ========================================================== */
-    const firebaseConfig = {
-      apiKey: "AIzaSyC3hvafDgy1MVDjUbD03jpMC8dEOpYmOZk",
-      authDomain: "natale-tavolata-2026.firebaseapp.com",
-      databaseURL: "https://natale-tavolata-2026-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "natale-tavolata-2026",
-      storageBucket: "natale-tavolata-2026.firebasestorage.app",
-      messagingSenderId: "822341045286",
-      appId: "1:822341045286:web:88ea2e1a0b9a2d700eeae7"
-    };
-
-    /* ==========================================================
-       1. CHIAVI NUOVE & DATI DI PARTENZA
-       ========================================================== */
-    const STORAGE_KEY = 'natale_tavolata_clean_2026_v1';
-    const CLOUD_NODE  = 'natale_tavolata_2026_live';
+    const FIREBASE_DB_URL = 'https://natale-tavolata-2026-default-rtdb.europe-west1.firebasedatabase.app/natale_tavolata_2026_live.json';
+    const STORAGE_KEY = 'natale_tavolata_clean_2026_v2';
 
     const CATEGORIES = [
       { id: 'antipasti', label: 'Antipasti', icon: '🧀' },
@@ -1875,6 +1861,7 @@
     ];
 
     const DEFAULT_STATE = {
+      updatedAt: 0,
       eventTitle: 'Cena della Vigilia',
       eventSubtitle: '24 Dicembre • Tavolata in famiglia',
       guests: [
@@ -1905,7 +1892,7 @@
     };
 
     let state = loadState();
-    let dbRef = null;
+    let isSaving = false;
     let activeTab = 'menu';
     let selectedCategory = 'all';
     let searchQuery = '';
@@ -1919,6 +1906,7 @@
       const guests = Array.isArray(raw.guests) ? raw.guests : Object.values(raw.guests || {});
       const items = Array.isArray(raw.items) ? raw.items : Object.values(raw.items || {});
       return {
+        updatedAt: raw.updatedAt || Date.now(),
         eventTitle: raw.eventTitle || 'Cena della Vigilia',
         eventSubtitle: raw.eventSubtitle || '24 Dicembre • Tavolata in famiglia',
         guests: guests.length > 0 ? guests : JSON.parse(JSON.stringify(DEFAULT_STATE.guests)),
@@ -1934,50 +1922,69 @@
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
 
-    function initFirebaseSync() {
+    function setSyncStatus(type, text) {
       const badge = document.getElementById('sync-status-badge');
-      try {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(firebaseConfig);
-        }
-        dbRef = firebase.database().ref(CLOUD_NODE);
-        dbRef.keepSynced(true);
+      badge.textContent = text;
+      badge.className = 'sync-badge' + (type ? ' ' + type : '');
+    }
 
-        dbRef.on('value', (snapshot) => {
-          const cloudData = snapshot.val();
-          if (cloudData) {
-            state = normalizeState(cloudData);
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-            renderAll();
-          } else {
-            dbRef.set(state).catch(err => {
-              badge.textContent = 'Bloccato (Regole)';
-              badge.className = 'sync-badge err';
-            });
-          }
-          badge.textContent = '● Live';
-          badge.className = 'sync-badge live';
-        }, (err) => {
-          badge.textContent = 'Errore Permessi';
-          badge.className = 'sync-badge err';
+    async function pushToCloud(payload) {
+      isSaving = true;
+      setSyncStatus('', 'Salvataggio...');
+      try {
+        const res = await fetch(FIREBASE_DB_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-      } catch (e) {
-        badge.textContent = 'Offline';
-        badge.className = 'sync-badge err';
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        setSyncStatus('live', '● Live');
+      } catch (err) {
+        setSyncStatus('err', 'Errore ' + (err.message || 'Rete'));
+        showToast('⚠️ Errore sincronizzazione: ' + (err.message || 'controlla connessione'));
+      } finally {
+        isSaving = false;
       }
     }
 
-    function saveState() {
-      const badge = document.getElementById('sync-status-badge');
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      if (dbRef) {
-        dbRef.set(state).catch(err => {
-          badge.textContent = 'Errore Salvataggio';
-          badge.className = 'sync-badge err';
-          showToast('⚠️ Errore Firebase: controlla le Regole!');
-        });
+    async function pullFromCloud(notify = false) {
+      if (isSaving) return;
+      try {
+        const res = await fetch(FIREBASE_DB_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+        const cloudData = await res.json();
+        if (cloudData && typeof cloudData === 'object') {
+          const normalized = normalizeState(cloudData);
+          if (!state.updatedAt || normalized.updatedAt >= state.updatedAt) {
+            state = normalized;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            renderAll();
+          }
+          setSyncStatus('live', '● Live');
+          if (notify) showToast('✅ Dati aggiornati dal cloud!');
+        } else {
+          state.updatedAt = Date.now();
+          await pushToCloud(state);
+        }
+      } catch (err) {
+        setSyncStatus('err', 'Errore ' + (err.message || 'Rete'));
+        if (notify) showToast('⚠️ Errore connessione: ' + err.message);
       }
+    }
+
+    function forceCloudPull(notify) {
+      pullFromCloud(notify);
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       renderAll();
+      pushToCloud(state);
     }
 
     function getGuestById(id) {
@@ -2868,7 +2875,13 @@
 
     initPWA();
     renderAll();
-    initFirebaseSync();
+    pullFromCloud(false);
+
+    // Sincronizzazione automatica ogni 4 secondi e al ritorno sull'app
+    setInterval(() => pullFromCloud(false), 4000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) pullFromCloud(false);
+    });
   </script>
 </body>
 </html>
