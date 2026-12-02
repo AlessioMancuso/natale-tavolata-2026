@@ -558,6 +558,19 @@
       transition: transform 0.12s ease;
     }
 
+    .menu-card.card-wish {
+      border: 1.5px dashed rgba(180, 83, 9, 0.45);
+      background: linear-gradient(180deg, var(--bg-card) 0%, rgba(255, 251, 235, 0.45) 100%);
+    }
+
+    body.dark-mode .menu-card.card-wish {
+      background: linear-gradient(180deg, var(--bg-card) 0%, rgba(251, 191, 36, 0.06) 100%);
+    }
+
+    .menu-card.card-tobuy {
+      border-left: 4px solid #D97706;
+    }
+
     .item-body {
       flex: 1;
       min-width: 0;
@@ -604,10 +617,16 @@
       color: #2563EB;
     }
 
+    .type-tobuy {
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid rgba(180, 83, 9, 0.35);
+    }
+
     .type-wish {
       background: var(--gold-soft);
       color: var(--gold);
-      border: 1px dashed rgba(180, 83, 9, 0.45);
+      border: 1px dashed rgba(180, 83, 9, 0.5);
     }
 
     .person-tag {
@@ -619,15 +638,41 @@
       border-radius: 6px;
     }
 
+    .claim-box {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .claim-hint {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
     .claim-btn {
-      border: 1px solid var(--pine-green);
-      background: transparent;
-      color: var(--pine-green);
-      font-size: 0.73rem;
+      border: none;
+      background: #1B4332;
+      color: #FFF;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.25);
+    }
+
+    .claim-btn.buy-claim {
+      background: #B45309;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
     }
 
     .item-actions {
@@ -1159,28 +1204,30 @@
       margin-bottom: 12px;
     }
 
-    .shopping-person-group {
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 10px;
-    }
-
-    .shopping-person-group:first-of-type {
-      border-top: none;
-      padding-top: 0;
-      margin-top: 0;
-    }
-
     .shopping-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 9px;
-      padding: 6px 0;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
       font-size: 0.88rem;
-      cursor: pointer;
     }
 
-    .shopping-row.bought {
+    .shopping-row:last-child {
+      border-bottom: none;
+    }
+
+    .shopping-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shopping-row.bought .shopping-left {
       text-decoration: line-through;
       opacity: 0.55;
     }
@@ -1189,7 +1236,7 @@
       width: 20px;
       height: 20px;
       border-radius: 6px;
-      border: 1.5px solid var(--primary-red);
+      border: 1.5px solid #B45309;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1201,6 +1248,19 @@
     .shopping-row.bought .shop-check {
       background: var(--pine-green);
       border-color: var(--pine-green);
+    }
+
+    .shop-claim-mini {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .fab-btn {
@@ -1354,19 +1414,28 @@
 
     .radio-cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
     }
 
     .radio-card {
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 10px 6px;
+      padding: 10px 8px;
       text-align: center;
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
       background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .radio-card small {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.8;
     }
 
     .radio-card.selected {
@@ -1801,16 +1870,16 @@
       <div id="balance-alerts-container"></div>
 
       <div class="panel-card">
-        <h3 class="panel-title">🥗 Allergie & Esigenze a Tavola</h3>
-        <div id="dietary-summary-container"></div>
-      </div>
-
-      <div class="panel-card">
         <h3 class="panel-title">
-          <span>🛒 Lista della Spesa Interattiva</span>
+          <span>🛒 Lista della Spesa (Da comprare)</span>
           <span style="font-size: 0.72rem; color: var(--ink-muted); font-weight: 500;">Tocca per spuntare</span>
         </h3>
         <div id="shopping-list-container"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">🥗 Allergie & Esigenze a Tavola</h3>
+        <div id="dietary-summary-container"></div>
       </div>
 
       <div class="panel-card">
@@ -1862,21 +1931,28 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Nome Piatto o Bevanda *</label>
-          <input type="text" class="form-control" id="item-name" placeholder="Es. Lasagne alla bolognese, Prosecco..." required />
+          <label class="form-label">Nome Piatto, Bevanda o Prodotto *</label>
+          <input type="text" class="form-control" id="item-name" placeholder="Es. Lasagne, Prosecco, Pane, Ghiaccio..." required />
         </div>
 
         <div class="form-group">
-          <label class="form-label">Modalità</label>
+          <label class="form-label">Come ci organizziamo?</label>
           <div class="radio-cards" id="item-type-cards">
             <div class="radio-card selected" data-type="cook" onclick="selectItemType('cook')">
-              👨‍🍳 Lo preparo io
+              <span>👨‍🍳 Lo preparo io</span>
+              <small>Già coperto</small>
             </div>
             <div class="radio-card" data-type="buy" onclick="selectItemType('buy')">
-              🛍️ Lo compro io
+              <span>🛍️ Lo compro io</span>
+              <small>Già preso/assegnato</small>
+            </div>
+            <div class="radio-card" data-type="tobuy" onclick="selectItemType('tobuy')">
+              <span>🛒 Da comprare</span>
+              <small>Va in lista spesa</small>
             </div>
             <div class="radio-card" data-type="wish" onclick="selectItemType('wish')">
-              ✨ Vorrei mangiarlo
+              <span>✨ Vorrei mangiarlo</span>
+              <small>Desiderio aperto</small>
             </div>
           </div>
         </div>
@@ -1895,6 +1971,44 @@
         <button type="button" class="btn-danger" id="delete-item-btn" style="display: none;" onclick="deleteMenuItem()">
           Elimina Voce
         </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 1B: PRENDI IN CARICO (ME NE OCCUPO IO) -->
+  <div class="modal-backdrop" id="claim-modal" onclick="closeModalOnBackdrop(event, 'claim-modal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">🙋‍♂️ Me ne occupo io!</h3>
+        <button class="close-sheet-btn" onclick="closeModal('claim-modal')">✕</button>
+      </div>
+
+      <form onsubmit="confirmClaimItem(event)">
+        <input type="hidden" id="claim-item-id" />
+
+        <div id="claim-item-preview" style="background: var(--bg-subtle); border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 0.92rem;"></div>
+
+        <div class="form-group">
+          <label class="form-label">Chi sei? (Seleziona il tuo nome)</label>
+          <select class="form-control" id="claim-person-select" required></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Come lo porti?</label>
+          <div class="radio-cards" id="claim-type-cards">
+            <div class="radio-card selected" data-ctype="cook" onclick="selectClaimType('cook')">
+              <span>👨‍🍳 Lo preparo io</span>
+              <small>Lo cucino a casa</small>
+            </div>
+            <div class="radio-card" data-ctype="buy" onclick="selectClaimType('buy')">
+              <span>🛍️ Lo compro io</span>
+              <small>Lo prendo già pronto</small>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="background: #1B4332;">Conferma, lo porto io!</button>
       </form>
     </div>
   </div>
@@ -2166,7 +2280,7 @@
        1. ENDPOINT REST DIRETTO FIREBASE (natale-tavolata-2026)
        ========================================================== */
     const FIREBASE_DB_URL = 'https://natale-tavolata-2026-default-rtdb.europe-west1.firebasedatabase.app/natale_tavolata_2026_live.json';
-    const STORAGE_KEY = 'natale_tavolata_clean_2026_v4';
+    const STORAGE_KEY = 'natale_tavolata_clean_2026_v5';
     const THEME_KEY = 'natale_tavolata_dark_mode';
 
     const CATEGORIES = [
@@ -2175,7 +2289,8 @@
       { id: 'secondi', label: 'Secondi', icon: '🥩' },
       { id: 'contorni', label: 'Contorni', icon: '🥗' },
       { id: 'beveraggio', label: 'Beveraggio', icon: '🥂' },
-      { id: 'dolce', label: 'Dolce', icon: '🍰' }
+      { id: 'dolce', label: 'Dolce', icon: '🍰' },
+      { id: 'altro', label: 'Altro', icon: '🎁' }
     ];
 
     const DIET_OPTIONS = [
@@ -2214,7 +2329,8 @@
         { id: 'i6', category: 'contorni', name: 'Patate al forno al rosmarino', type: 'cook', personId: 'g2', note: '2 teglie grandi', likes: 4, liked: false, bought: false },
         { id: 'i7', category: 'beveraggio', name: 'Prosecco Valdobbiadene & Franciacorta', type: 'buy', personId: 'g6', note: '4 bottiglie in fresco', likes: 5, liked: false, bought: false },
         { id: 'i8', category: 'dolce', name: 'Panettone artigianale con crema al mascarpone', type: 'buy', personId: 'g5', note: '', likes: 6, liked: true, bought: false },
-        { id: 'i9', category: 'dolce', name: 'Torrone morbido alle mandorle', type: 'wish', personId: 'g12', note: 'Chi lo porta?', likes: 2, liked: false, bought: false }
+        { id: 'i9', category: 'dolce', name: 'Torrone morbido alle mandorle', type: 'wish', personId: 'g12', note: 'Chi lo porta?', likes: 2, liked: false, bought: false },
+        { id: 'i10', category: 'altro', name: 'Pane casereccio, grissini e ghiaccio', type: 'tobuy', personId: 'g2', note: 'Da prendere il 24 mattina', likes: 1, liked: false, bought: false }
       ]
     };
 
@@ -2227,6 +2343,7 @@
     let swapMode = false;
     let firstSwapGuestId = null;
     let currentItemType = 'cook';
+    let currentClaimType = 'cook';
 
     function normalizeState(raw) {
       if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -2483,6 +2600,10 @@
       renderMenuView();
     }
 
+    function isItemCovered(item) {
+      return item.type === 'cook' || item.type === 'buy';
+    }
+
     function renderMenuView() {
       const pillsEl = document.getElementById('category-pills');
       const totalItems = state.items.length;
@@ -2537,37 +2658,56 @@
         if (filteredItems.length === 0) {
           html += `
             <div style="background: var(--bg-card); border: 1px dashed var(--border); border-radius: 12px; padding: 14px; text-align: center; font-size: 0.84rem; color: var(--ink-faint);">
-              Nessuna portata inserita in ${cat.label.toLowerCase()}.
+              Nessuna voce inserita in ${cat.label.toLowerCase()}.
             </div>
           `;
         } else {
           filteredItems.forEach(item => {
             const person = getGuestById(item.personId);
-            const personName = person ? person.name : 'Da assegnare';
+            const personName = person ? person.name : 'Qualcuno';
 
             let badgeHtml = '';
+            let personTagHtml = '';
+            let extraActionBox = '';
+            let cardExtraClass = '';
+
             if (item.type === 'cook') {
               badgeHtml = `<span class="type-badge type-cook">👨‍🍳 Prepara</span>`;
+              personTagHtml = `<span class="person-tag">👤 ${escapeHtml(personName)}</span>`;
             } else if (item.type === 'buy') {
-              badgeHtml = `<span class="type-badge type-buy">🛍️ Compra</span>`;
+              badgeHtml = `<span class="type-badge type-buy">🛍️ Compra (già preso)</span>`;
+              personTagHtml = `<span class="person-tag">👤 ${escapeHtml(personName)}</span>`;
+            } else if (item.type === 'tobuy') {
+              cardExtraClass = 'card-tobuy';
+              badgeHtml = `<span class="type-badge type-tobuy">🛒 Da comprare</span>`;
+              personTagHtml = `<span class="person-tag">Segnalato da ${escapeHtml(personName)}</span>`;
+              extraActionBox = `
+                <div class="claim-box">
+                  <span class="claim-hint">In lista spesa (nessuno lo compra ancora)</span>
+                  <button class="claim-btn buy-claim" onclick="openClaimModal('${item.id}', 'buy')">🛍️ Lo compro io</button>
+                </div>
+              `;
             } else {
-              badgeHtml = `<span class="type-badge type-wish">✨ Desiderio</span>`;
+              cardExtraClass = 'card-wish';
+              badgeHtml = `<span class="type-badge type-wish">✨ Desiderio di ${escapeHtml(personName)}</span>`;
+              extraActionBox = `
+                <div class="claim-box">
+                  <span class="claim-hint">Nessuno si è ancora offerto</span>
+                  <button class="claim-btn" onclick="openClaimModal('${item.id}', 'cook')">🙋‍♂️ Lo porto / compro io</button>
+                </div>
+              `;
             }
 
-            const wishActions = item.type === 'wish'
-              ? `<button class="claim-btn" onclick="claimWishItem('${item.id}')">✋ Me ne occupo io</button>`
-              : '';
-
             html += `
-              <div class="menu-card">
+              <div class="menu-card ${cardExtraClass}">
                 <div class="item-body">
                   <div class="item-name" onclick="openItemModal('${item.id}')" style="cursor:pointer;">${escapeHtml(item.name)}</div>
                   ${item.note ? `<div class="item-note">${escapeHtml(item.note)}</div>` : ''}
                   <div class="item-meta">
                     ${badgeHtml}
-                    <span class="person-tag">👤 ${escapeHtml(personName)}</span>
-                    ${wishActions}
+                    ${personTagHtml}
                   </div>
+                  ${extraActionBox}
                 </div>
                 <div class="item-actions">
                   <button class="like-btn ${item.liked ? 'liked' : ''}" onclick="toggleItemLike('${item.id}')">
@@ -2604,14 +2744,54 @@
       }
     }
 
-    function claimWishItem(id) {
-      const item = state.items.find(i => i.id === id);
+    /* ==========================================================
+       MODALE DEDICATO "ME NE OCCUPO IO"
+       ========================================================== */
+    function openClaimModal(itemId, defaultType = 'cook') {
+      const item = state.items.find(i => i.id === itemId);
       if (!item) return;
-      item.type = 'cook';
+
+      const requester = getGuestById(item.personId);
+      const reqName = requester ? requester.name : 'un commensale';
+
+      document.getElementById('claim-item-id').value = item.id;
+      document.getElementById('claim-item-preview').innerHTML = `
+        <div style="font-weight: 700; color: var(--ink); font-size: 1rem;">${escapeHtml(item.name)}</div>
+        <div style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px;">
+          ${item.type === 'wish' ? `Desiderato da <strong>${escapeHtml(reqName)}</strong>` : `Segnalato da comprare da <strong>${escapeHtml(reqName)}</strong>`}
+        </div>
+      `;
+
+      const sel = document.getElementById('claim-person-select');
+      sel.innerHTML = state.guests.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+
+      selectClaimType(defaultType);
+      document.getElementById('claim-modal').classList.add('open');
+    }
+
+    function selectClaimType(ctype) {
+      currentClaimType = ctype;
+      document.querySelectorAll('#claim-type-cards .radio-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.ctype === ctype);
+      });
+    }
+
+    function confirmClaimItem(e) {
+      e.preventDefault();
+      const itemId = document.getElementById('claim-item-id').value;
+      const personId = document.getElementById('claim-person-select').value;
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const person = getGuestById(personId);
+      item.type = currentClaimType;
+      item.personId = personId;
+      item.bought = false;
+
+      closeModal('claim-modal');
       saveState();
       triggerConfetti();
-      openItemModal(id);
-      showToast('Seleziona il tuo nome e salva!');
+      showToast(`🎉 Grande ${person ? person.name : ''}! Ora è assegnato a te!`);
     }
 
     function setGuestSubView(mode) {
@@ -2679,7 +2859,7 @@
 
       const renderSeatNode = (g) => {
         if (!g) return '';
-        const dishCount = state.items.filter(i => i.personId === g.id && i.type !== 'wish').length;
+        const dishCount = state.items.filter(i => i.personId === g.id && isItemCovered(i)).length;
         const dietIcons = (g.diets || [])
           .map(dId => (DIET_OPTIONS.find(o => o.id === dId) || {}).short || '')
           .join('');
@@ -2713,7 +2893,7 @@
 
       const listEl = document.getElementById('guest-list-container');
       listEl.innerHTML = sorted.map(g => {
-        const dishCount = state.items.filter(i => i.personId === g.id && i.type !== 'wish').length;
+        const dishCount = state.items.filter(i => i.personId === g.id && isItemCovered(i)).length;
         const dietLabels = (g.diets || [])
           .map(dId => (DIET_OPTIONS.find(o => o.id === dId) || {}).label || '')
           .filter(Boolean);
@@ -2768,8 +2948,8 @@
     function renderSummaryView() {
       const yesCount = state.guests.filter(g => g.status === 'yes').length;
       const maybeCount = state.guests.filter(g => g.status === 'maybe').length;
-      const confirmedDishes = state.items.filter(i => i.type !== 'wish').length;
-      const wishesCount = state.items.filter(i => i.type === 'wish').length;
+      const confirmedDishes = state.items.filter(i => isItemCovered(i)).length;
+      const openCount = state.items.filter(i => i.type === 'wish' || i.type === 'tobuy').length;
 
       document.getElementById('summary-stats-grid').innerHTML = `
         <div class="stat-box">
@@ -2781,13 +2961,14 @@
           <div class="stat-label">Portate coperte</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num">${wishesCount}</div>
-          <div class="stat-label">Desideri aperti</div>
+          <div class="stat-num">${openCount}</div>
+          <div class="stat-label">Da coprire / comprare</div>
         </div>
       `;
 
-      const emptyCats = CATEGORIES.filter(
-        c => state.items.filter(i => i.category === c.id && i.type !== 'wish').length === 0
+      const mainCats = CATEGORIES.filter(c => c.id !== 'altro');
+      const emptyCats = mainCats.filter(
+        c => state.items.filter(i => i.category === c.id && isItemCovered(i)).length === 0
       );
       const alertBox = document.getElementById('balance-alerts-container');
       if (emptyCats.length > 0) {
@@ -2799,11 +2980,38 @@
       } else {
         alertBox.innerHTML = `
           <div class="alert-strip" style="background: var(--pine-green-soft); border-color: var(--pine-green); color: var(--pine-green);">
-            ✅ <strong>Menu completo!</strong> Tutte e 6 le categorie hanno almeno una portata confermata.
+            ✅ <strong>Menu completo!</strong> Tutte le portate principali hanno almeno un piatto confermato.
           </div>
         `;
       }
 
+      // LISTA DELLA SPESA: SOLO prodotti "Da comprare" (tobuy)
+      const toBuyItems = state.items.filter(i => i.type === 'tobuy');
+      const shopEl = document.getElementById('shopping-list-container');
+
+      if (toBuyItems.length === 0) {
+        shopEl.innerHTML = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Nessun prodotto da comprare in sospeso! Tutto ciò che è segnato come "Lo compro io" è già coperto.</p>`;
+      } else {
+        shopEl.innerHTML = toBuyItems.map(it => {
+          const cat = CATEGORIES.find(c => c.id === it.category);
+          return `
+            <div class="shopping-row ${it.bought ? 'bought' : ''}">
+              <div class="shopping-left" onclick="toggleItemBought('${it.id}')">
+                <span class="shop-check">${it.bought ? '✓' : ''}</span>
+                <div>
+                  <div style="font-weight: 600;">${escapeHtml(it.name)}</div>
+                  <div style="font-size: 0.74rem; color: var(--ink-muted);">
+                    ${cat ? cat.icon + ' ' + cat.label : ''}${it.note ? ' • ' + escapeHtml(it.note) : ''}
+                  </div>
+                </div>
+              </div>
+              <button class="shop-claim-mini" onclick="openClaimModal('${it.id}', 'buy')">🛍️ Lo compro io</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ALLERGIE
       const activeGuests = state.guests.filter(g => g.status !== 'no');
       const guestsWithDiets = activeGuests.filter(g => g.diets && g.diets.length > 0);
       const dietEl = document.getElementById('dietary-summary-container');
@@ -2822,35 +3030,6 @@
             </div>
           `;
         }).join('');
-      }
-
-      const buyItems = state.items.filter(i => i.type === 'buy');
-      const shopEl = document.getElementById('shopping-list-container');
-
-      if (buyItems.length === 0) {
-        shopEl.innerHTML = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Nessun articolo segnato come "Lo compro io".</p>`;
-      } else {
-        const grouped = {};
-        buyItems.forEach(item => {
-          const p = getGuestById(item.personId);
-          const key = p ? p.name : 'Da assegnare';
-          if (!grouped[key]) grouped[key] = [];
-          grouped[key].push(item);
-        });
-
-        shopEl.innerHTML = Object.entries(grouped).map(([personName, items]) => `
-          <div class="shopping-person-group">
-            <div style="font-size:0.82rem; font-weight:700; color:var(--primary-red); margin-bottom:4px;">
-              👤 ${escapeHtml(personName)}
-            </div>
-            ${items.map(it => `
-              <div class="shopping-row ${it.bought ? 'bought' : ''}" onclick="toggleItemBought('${it.id}')">
-                <span class="shop-check">${it.bought ? '✓' : ''}</span>
-                <span>${escapeHtml(it.name)} ${it.note ? `<small style="color:var(--ink-muted);">(${escapeHtml(it.note)})</small>` : ''}</span>
-              </div>
-            `).join('')}
-          </div>
-        `).join('');
       }
     }
 
@@ -2901,7 +3080,13 @@
         card.classList.toggle('selected', card.dataset.type === type);
       });
       const label = document.getElementById('item-person-label');
-      label.textContent = type === 'wish' ? 'Chi lo desidera?' : 'Chi lo porta / prepara?';
+      if (type === 'wish') {
+        label.textContent = 'Chi lo desidera?';
+      } else if (type === 'tobuy') {
+        label.textContent = 'Chi lo segnala da comprare?';
+      } else {
+        label.textContent = 'Chi lo porta / prepara?';
+      }
     }
 
     function saveMenuItem(e) {
@@ -2936,7 +3121,7 @@
           liked: false,
           bought: false
         });
-        showToast('Aggiunto al menu!');
+        showToast(currentItemType === 'tobuy' ? 'Aggiunto alla lista della spesa!' : 'Aggiunto al menu!');
       }
 
       closeModal('item-modal');
@@ -2980,7 +3165,10 @@
       if (assigned.length === 0) {
         assignedBox.textContent = 'Nessun piatto ancora assegnato.';
       } else {
-        assignedBox.innerHTML = assigned.map(i => `• ${escapeHtml(i.name)} (${i.type === 'wish' ? 'Desiderio' : i.type === 'buy' ? 'Compra' : 'Prepara'})`).join('<br/>');
+        assignedBox.innerHTML = assigned.map(i => {
+          const tLabel = i.type === 'wish' ? 'Desiderio' : i.type === 'tobuy' ? 'Da comprare' : i.type === 'buy' ? 'Compra (già preso)' : 'Prepara';
+          return `• ${escapeHtml(i.name)} (${tLabel})`;
+        }).join('<br/>');
       }
 
       document.getElementById('remove-guest-btn').style.display = state.guests.length > 2 ? 'block' : 'none';
@@ -3048,7 +3236,7 @@
 
       let coursesHtml = '';
       CATEGORIES.forEach(cat => {
-        const dishes = state.items.filter(i => i.category === cat.id && i.type !== 'wish');
+        const dishes = state.items.filter(i => i.category === cat.id && isItemCovered(i));
         if (dishes.length === 0) return;
 
         coursesHtml += `
@@ -3094,7 +3282,7 @@
       const yesCount = state.guests.filter(g => g.status === 'yes').length;
       const activeCourses = CATEGORIES.map(cat => ({
         label: cat.label.toUpperCase(),
-        dishes: state.items.filter(i => i.category === cat.id && i.type !== 'wish')
+        dishes: state.items.filter(i => i.category === cat.id && isItemCovered(i))
       })).filter(c => c.dishes.length > 0);
 
       let totalDishLines = 0;
@@ -3254,9 +3442,15 @@
         text += `\n*${cat.icon} ${cat.label}*\n`;
         items.forEach(it => {
           const p = getGuestById(it.personId);
-          const pName = p ? p.name : 'Da assegnare';
-          const tag = it.type === 'wish' ? '✨ Desiderio di' : it.type === 'buy' ? '🛍️ Compra' : '👨‍🍳 Prepara';
-          text += `• ${it.name}${it.note ? ` (${it.note})` : ''} — _${tag} ${pName}_\n`;
+          const pName = p ? p.name : 'Qualcuno';
+          const tag = it.type === 'wish'
+            ? `✨ Desiderio di ${pName}`
+            : it.type === 'tobuy'
+              ? `🛒 Da comprare`
+              : it.type === 'buy'
+                ? `🛍️ Compra ${pName}`
+                : `👨‍🍳 Prepara ${pName}`;
+          text += `• ${it.name}${it.note ? ` (${it.note})` : ''} — _${tag}_\n`;
         });
       });
 
