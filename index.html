@@ -111,7 +111,7 @@
       max-width: 680px;
       margin: 0 auto;
       min-height: 100dvh;
-      padding-bottom: calc(92px + var(--safe-bottom));
+      padding-bottom: calc(96px + var(--safe-bottom));
       position: relative;
     }
 
@@ -167,7 +167,7 @@
 
     .event-title {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
@@ -179,19 +179,19 @@
     }
 
     .event-subtitle {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--ink-muted);
       margin: 1px 0 0;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .sync-badge {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       background: #FEF3C7;
       color: #B45309;
@@ -215,9 +215,40 @@
       flex-shrink: 0;
     }
 
+    .whoami-pill {
+      border: 1px solid var(--gold-accent);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 112px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .whoami-pill.unset {
+      background: #8B1E24;
+      color: #FFF;
+      border-color: #8B1E24;
+      animation: softPulse 2s infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
     .icon-toggle-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--bg-card);
@@ -225,7 +256,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
       transition: transform 0.15s ease, border-color 0.2s ease;
@@ -295,24 +326,37 @@
       border-color: #8B1E24;
     }
 
-    /* Countdown Ribbon */
+    /* Info & Countdown Ribbon */
     .countdown-ribbon {
       margin-top: 8px;
       padding-top: 7px;
       border-top: 1px dashed var(--border);
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      flex-wrap: wrap;
     }
 
     .countdown-pill {
       color: var(--gold);
       font-weight: 700;
-      font-size: 0.75rem;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+    }
+
+    .location-mini-link {
+      color: var(--pine-green);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--pine-green-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     /* Hero Carta del Menu */
@@ -638,6 +682,12 @@
       border-radius: 6px;
     }
 
+    .person-tag.is-me {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
     .claim-box {
       margin-top: 9px;
       padding-top: 8px;
@@ -732,9 +782,9 @@
     .seg-btn {
       border: none;
       background: transparent;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 9px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--ink-muted);
       cursor: pointer;
@@ -751,7 +801,7 @@
 
     .table-tools {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -759,9 +809,9 @@
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--ink);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 7px 10px;
+      padding: 7px 9px;
       border-radius: 10px;
       cursor: pointer;
       display: inline-flex;
@@ -786,7 +836,7 @@
       background: radial-gradient(circle at center, #F5EFE6 0%, #E7DCCB 100%);
       border: 1px solid #DFD3C3;
       border-radius: 22px;
-      padding: 18px 10px;
+      padding: 18px 8px;
       margin-bottom: 16px;
       box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.05);
     }
@@ -810,11 +860,11 @@
 
     .table-grid {
       display: grid;
-      grid-template-columns: 96px 1fr 96px;
+      grid-template-columns: 94px 1fr 94px;
       grid-template-rows: auto 1fr auto;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
-      max-width: 440px;
+      max-width: 450px;
       margin: 0 auto;
     }
 
@@ -827,13 +877,13 @@
     .side-seats-col {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       justify-content: space-between;
     }
 
     .dining-table-surface {
       height: 100%;
-      min-height: 360px;
+      min-height: 320px;
       background: linear-gradient(180deg, #1B4332 0%, #122E22 100%);
       border-radius: 30px;
       border: 4px solid #D4AF37;
@@ -843,7 +893,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 20px 8px;
+      padding: 20px 6px;
       overflow: hidden;
     }
 
@@ -864,8 +914,8 @@
       background: rgba(251, 249, 245, 0.96);
       border: 1.5px solid #D4AF37;
       border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 0.72rem;
+      padding: 5px 9px;
+      font-size: 0.7rem;
       font-weight: 700;
       color: #8B1E24;
       text-align: center;
@@ -875,15 +925,15 @@
     .centerpiece-candle {
       position: relative;
       z-index: 2;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: radial-gradient(circle, #FEF3C7 0%, #F59E0B 65%, #B45309 100%);
       border: 2px solid #FFFBEB;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       box-shadow: 0 0 22px rgba(251, 191, 36, 0.75);
       animation: flicker 2.8s infinite alternate;
     }
@@ -897,8 +947,8 @@
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 6px 6px;
-      width: 94px;
+      padding: 5px 5px;
+      width: 92px;
       text-align: center;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
@@ -908,6 +958,11 @@
 
     .seat-node:active {
       transform: scale(0.95);
+    }
+
+    .seat-node.is-me-seat {
+      border: 2px solid #D4AF37;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28), var(--shadow-sm);
     }
 
     .seat-node.swap-selected {
@@ -920,39 +975,50 @@
       opacity: 0.52;
     }
 
+    .seat-node.is-empty-seat {
+      background: transparent;
+      border: 1.5px dashed var(--ink-faint);
+      box-shadow: none;
+      opacity: 0.72;
+    }
+
     .seat-num {
       position: absolute;
       top: -7px;
-      left: 6px;
+      left: 5px;
       background: #1C1917;
       color: #FFF;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 999px;
     }
 
+    .seat-num.me-badge {
+      background: #B45309;
+    }
+
     .seat-dishes-badge {
       position: absolute;
       top: -7px;
-      right: 6px;
+      right: 5px;
       background: #8B1E24;
       color: #FFF;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 700;
       padding: 1px 5px;
       border-radius: 999px;
     }
 
     .seat-avatar {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       margin: 2px auto 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: #FFF;
     }
@@ -960,9 +1026,10 @@
     .seat-avatar.status-yes { background: #1B4332; }
     .seat-avatar.status-maybe { background: #D97706; }
     .seat-avatar.status-no { background: #A8A29E; }
+    .seat-avatar.status-empty { background: transparent; border: 1.5px dashed var(--ink-faint); color: var(--ink-faint); }
 
     .seat-name {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--ink);
       white-space: nowrap;
@@ -972,8 +1039,8 @@
     }
 
     .seat-icons {
-      font-size: 0.65rem;
-      min-height: 13px;
+      font-size: 0.63rem;
+      min-height: 12px;
       line-height: 1.1;
       margin-top: 1px;
     }
@@ -981,8 +1048,8 @@
     .table-legend {
       display: flex;
       justify-content: center;
-      gap: 14px;
-      font-size: 0.75rem;
+      gap: 12px;
+      font-size: 0.73rem;
       color: var(--ink-muted);
       margin-top: 10px;
       flex-wrap: wrap;
@@ -1007,6 +1074,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .guest-card.is-me-card {
+      border: 1.5px solid #D4AF37;
+    }
+
+    .guest-card.is-empty-card {
+      border-style: dashed;
+      opacity: 0.82;
     }
 
     .guest-info {
@@ -1137,6 +1213,11 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .panel-card.my-duties-card {
+      border: 1.5px solid #D4AF37;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--gold-soft) 100%);
+    }
+
     .panel-title {
       margin: 0 0 10px;
       font-size: 1.05rem;
@@ -1202,6 +1283,21 @@
       font-size: 0.82rem;
       color: var(--gold);
       margin-bottom: 12px;
+    }
+
+    .maps-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1B4332;
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-top: 8px;
+      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.25);
     }
 
     .shopping-row {
@@ -1280,6 +1376,44 @@
       align-items: center;
       gap: 7px;
       cursor: pointer;
+    }
+
+    /* UNDO BANNER */
+    .undo-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      max-width: 648px;
+      margin: 0 auto;
+      bottom: calc(80px + var(--safe-bottom));
+      z-index: 160;
+      background: #1C1917;
+      color: #FFF;
+      border: 1px solid #D4AF37;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    .undo-banner.show {
+      display: flex;
+    }
+
+    .undo-btn {
+      background: #D4AF37;
+      color: #1C1917;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
     }
 
     .bottom-nav {
@@ -1444,6 +1578,34 @@
       color: var(--primary-red);
     }
 
+    .whoami-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .whoami-choice-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .whoami-choice-btn.selected {
+      border-color: #D4AF37;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
     .diet-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1465,6 +1627,19 @@
       background: #1B4332;
       color: #FFF;
       border-color: #1B4332;
+    }
+
+    .empty-seat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .btn-primary {
@@ -1729,6 +1904,12 @@
   <canvas id="snow-canvas"></canvas>
   <div class="toast" id="toast"></div>
 
+  <!-- UNDO BANNER -->
+  <div class="undo-banner" id="undo-banner">
+    <span id="undo-banner-text" style="font-size: 0.84rem; font-weight: 600;">Voce eliminata</span>
+    <button class="undo-btn" onclick="undoLastDelete()">↩ Annulla</button>
+  </div>
+
   <div class="app-shell">
     <!-- Top Header -->
     <header class="top-header">
@@ -1736,20 +1917,23 @@
         <div class="brand-title-wrap">
           <div class="brand-badge">🎄</div>
           <div style="min-width: 0;">
-            <button class="event-title-btn" onclick="openEventModal()" title="Modifica titolo evento">
+            <button class="event-title-btn" onclick="openEventModal()" title="Modifica titolo, orario e indirizzo">
               <h1 class="event-title">
                 <span id="header-event-title">Cena della Vigilia</span>
                 <span style="font-size: 0.78rem; opacity: 0.6;">✎</span>
               </h1>
             </button>
             <div class="event-subtitle">
-              <span id="header-event-subtitle">24 Dicembre • Tavolata in famiglia</span>
+              <span id="header-event-subtitle">24 Dicembre • Dalle 19:30</span>
               <span class="sync-badge" id="sync-status-badge" onclick="forceCloudPull(true)">Connessione...</span>
             </div>
           </div>
         </div>
 
         <div class="header-actions">
+          <button class="whoami-pill unset" id="btn-whoami" onclick="openWhoAmIModal()" title="Seleziona chi sei">
+            👤 Chi sei?
+          </button>
           <button class="icon-toggle-btn" id="btn-music-toggle" onclick="toggleChristmasMusic()" title="Musica Natalizia">🎵</button>
           <button class="icon-toggle-btn active" id="btn-snow-toggle" onclick="toggleSnow()" title="Attiva/Disattiva Neve">❄️</button>
           <button class="icon-toggle-btn" id="btn-theme-toggle" onclick="toggleDarkMode()" title="Tema Notte di Vigilia">🌙</button>
@@ -1768,9 +1952,12 @@
         <button class="music-ctrl-btn stop-btn" onclick="stopChristmasMusic()">⏹ Stop</button>
       </div>
 
-      <!-- Countdown Ribbon -->
+      <!-- Countdown & Maps Ribbon -->
       <div class="countdown-ribbon">
         <div class="countdown-pill" id="countdown-pill">⏳ Caricamento...</div>
+        <a class="location-mini-link" id="header-maps-link" href="https://www.google.com/maps/search/?api=1&query=Via+Demonte+Milano" target="_blank" rel="noopener">
+          📍 <span id="header-address-label">Via Demonte, Milano</span>
+        </a>
       </div>
     </header>
 
@@ -1815,6 +2002,9 @@
           <button class="tool-chip" id="btn-swap-mode" onclick="toggleSwapMode()">
             ⇄ Sposta
           </button>
+          <button class="tool-chip" onclick="addTwoSeats()" title="Aggiungi 2 sedie al tavolo">
+            +2 Sedie
+          </button>
           <button class="tool-chip primary-chip" onclick="openPlaceCards()">
             🏷️ Segnaposto
           </button>
@@ -1831,7 +2021,7 @@
           <div class="table-legend">
             <span><i class="legend-dot" style="background:#1B4332;"></i>C'è</span>
             <span><i class="legend-dot" style="background:#D97706;"></i>Forse</span>
-            <span><i class="legend-dot" style="background:#A8A29E;"></i>No</span>
+            <span><i class="legend-dot" style="background:#A8A29E;"></i>No / Vuoto</span>
             <span>🍽️ N° piatti</span>
           </div>
         </div>
@@ -1839,15 +2029,26 @@
 
       <div id="guests-list-subview" style="display: none;">
         <div id="guest-list-container"></div>
-        <button class="btn-primary" style="background: #1B4332; margin-top: 6px;" onclick="addGuestSlot()">
-          + Aggiungi un altro posto a tavola
-        </button>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+          <button class="btn-primary" style="background: #1B4332;" onclick="addGuestSlot(false)">
+            + Aggiungi Ospite
+          </button>
+          <button class="btn-primary" style="background: #57534E;" onclick="addGuestSlot(true)">
+            + Sedia Vuota
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- VIEW 3: RIEPILOGO -->
     <section id="view-summary" class="view-section">
+      <!-- RIQUADRO PERSONALE: I MIEI IMPEGNI -->
+      <div class="panel-card my-duties-card" id="my-duties-card"></div>
+
       <div class="stats-grid" id="summary-stats-grid"></div>
+
+      <!-- RIQUADRO LUOGO & ORARIO -->
+      <div class="panel-card" id="event-location-card"></div>
 
       <div class="action-grid">
         <button class="big-action-btn featured" onclick="openPresentationMode()">
@@ -1911,6 +2112,24 @@
         <span>Riepilogo</span>
       </button>
     </nav>
+  </div>
+
+  <!-- MODAL 0: CHI SEI TU? -->
+  <div class="modal-backdrop" id="whoami-modal" onclick="closeModalOnBackdrop(event, 'whoami-modal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">👤 Chi sei tu?</h3>
+        <button class="close-sheet-btn" onclick="closeModal('whoami-modal')">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 14px;">
+        Seleziona il tuo nome: l'app lo ricorderà su questo telefono per pre-compilare i tuoi piatti e mostrarti i tuoi impegni.
+      </p>
+      <div class="whoami-grid" id="whoami-grid"></div>
+      <button type="button" class="btn-danger" style="background: var(--bg-subtle); color: var(--ink-muted); border-color: var(--border);" onclick="selectWhoAmI(null)">
+        Nessuno / Usa senza profilo
+      </button>
+    </div>
   </div>
 
   <!-- MODAL 1: AGGIUNGI / MODIFICA PIATTO -->
@@ -2013,25 +2232,30 @@
     </div>
   </div>
 
-  <!-- MODAL 2: SCHEDA INVITATO -->
+  <!-- MODAL 2: SCHEDA INVITATO / POSTO -->
   <div class="modal-backdrop" id="guest-modal" onclick="closeModalOnBackdrop(event, 'guest-modal')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Scheda Commensale</h3>
+        <h3 class="sheet-title">Scheda Posto a Tavola</h3>
         <button class="close-sheet-btn" onclick="closeModal('guest-modal')">✕</button>
       </div>
 
       <form onsubmit="saveGuestDetails(event)">
         <input type="hidden" id="guest-id" />
 
+        <label class="empty-seat-toggle">
+          <span>🪑 Segna come sedia vuota / posto libero</span>
+          <input type="checkbox" id="guest-is-empty" onchange="toggleEmptySeatFields(this.checked)" style="width: 20px; height: 20px;" />
+        </label>
+
         <div class="form-group">
-          <label class="form-label">Nome</label>
+          <label class="form-label">Nome (o etichetta posto)</label>
           <input type="text" class="form-control" id="guest-name" required />
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-          <div class="form-group">
+          <div class="form-group" id="guest-status-group">
             <label class="form-label">Presenza</label>
             <select class="form-control" id="guest-status">
               <option value="yes">✅ C'è</option>
@@ -2045,12 +2269,12 @@
           </div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" id="guest-diet-group">
           <label class="form-label">Allergie, Intolleranze o Note</label>
           <div class="diet-chips" id="guest-diet-chips"></div>
         </div>
 
-        <div class="form-group">
+        <div class="form-group" id="guest-dishes-group">
           <label class="form-label">Portate assegnate a questa persona</label>
           <div id="guest-assigned-dishes" style="font-size: 0.84rem; color: var(--ink-muted); background: var(--bg-cream); padding: 10px; border-radius: 10px; border: 1px solid var(--border);"></div>
         </div>
@@ -2063,12 +2287,12 @@
     </div>
   </div>
 
-  <!-- MODAL 3: MODIFICA TITOLO EVENTO -->
+  <!-- MODAL 3: MODIFICA TITOLO, ORARIO E INDIRIZZO -->
   <div class="modal-backdrop" id="event-modal" onclick="closeModalOnBackdrop(event, 'event-modal')">
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Dettagli Evento</h3>
+        <h3 class="sheet-title">Dettagli Evento & Luogo</h3>
         <button class="close-sheet-btn" onclick="closeModal('event-modal')">✕</button>
       </div>
       <form onsubmit="saveEventMeta(event)">
@@ -2077,10 +2301,14 @@
           <input type="text" class="form-control" id="input-event-title" required />
         </div>
         <div class="form-group">
-          <label class="form-label">Sottotitolo / Data / Luogo</label>
-          <input type="text" class="form-control" id="input-event-subtitle" />
+          <label class="form-label">Orario di ritrovo</label>
+          <input type="text" class="form-control" id="input-event-time" placeholder="Es. Dalle 19:30" />
         </div>
-        <button type="submit" class="btn-primary">Aggiorna Intestazione</button>
+        <div class="form-group">
+          <label class="form-label">Indirizzo (collegato a Google Maps)</label>
+          <input type="text" class="form-control" id="input-event-address" placeholder="Es. Via Demonte, Milano" />
+        </div>
+        <button type="submit" class="btn-primary">Aggiorna Dettagli</button>
       </form>
     </div>
   </div>
@@ -2280,8 +2508,9 @@
        1. ENDPOINT REST DIRETTO FIREBASE (natale-tavolata-2026)
        ========================================================== */
     const FIREBASE_DB_URL = 'https://natale-tavolata-2026-default-rtdb.europe-west1.firebasedatabase.app/natale_tavolata_2026_live.json';
-    const STORAGE_KEY = 'natale_tavolata_clean_2026_v5';
+    const STORAGE_KEY = 'natale_tavolata_clean_2026_v6';
     const THEME_KEY = 'natale_tavolata_dark_mode';
+    const WHOAMI_KEY = 'natale_tavolata_whoami_id';
 
     const CATEGORIES = [
       { id: 'antipasti', label: 'Antipasti', icon: '🧀' },
@@ -2305,20 +2534,21 @@
     const DEFAULT_STATE = {
       updatedAt: 0,
       eventTitle: 'Cena della Vigilia',
-      eventSubtitle: '24 Dicembre • Tavolata in famiglia',
+      eventTime: 'Dalle 19:30',
+      eventAddress: 'Via Demonte, Milano',
       guests: [
-        { id: 'g1', name: 'Nonna Maria', status: 'yes', seat: 1, diets: [] },
-        { id: 'g2', name: 'Marco', status: 'yes', seat: 2, diets: [] },
-        { id: 'g3', name: 'Elena', status: 'yes', seat: 3, diets: ['veg'] },
-        { id: 'g4', name: 'Luca', status: 'yes', seat: 4, diets: [] },
-        { id: 'g5', name: 'Giulia', status: 'yes', seat: 5, diets: ['gf'] },
-        { id: 'g6', name: 'Zio Paolo', status: 'yes', seat: 6, diets: [] },
-        { id: 'g7', name: 'Nonno Gianni', status: 'yes', seat: 7, diets: [] },
-        { id: 'g8', name: 'Zia Anna', status: 'yes', seat: 8, diets: [] },
-        { id: 'g9', name: 'Davide', status: 'maybe', seat: 9, diets: [] },
-        { id: 'g10', name: 'Sofia', status: 'maybe', seat: 10, diets: ['lactose'] },
-        { id: 'g11', name: 'Matteo', status: 'no', seat: 11, diets: [] },
-        { id: 'g12', name: 'Leo', status: 'yes', seat: 12, diets: ['kid', 'sober'] }
+        { id: 'g1', name: 'Nonna Maria', status: 'yes', seat: 1, diets: [], isEmpty: false },
+        { id: 'g2', name: 'Marco', status: 'yes', seat: 2, diets: [], isEmpty: false },
+        { id: 'g3', name: 'Elena', status: 'yes', seat: 3, diets: ['veg'], isEmpty: false },
+        { id: 'g4', name: 'Luca', status: 'yes', seat: 4, diets: [], isEmpty: false },
+        { id: 'g5', name: 'Giulia', status: 'yes', seat: 5, diets: ['gf'], isEmpty: false },
+        { id: 'g6', name: 'Zio Paolo', status: 'yes', seat: 6, diets: [], isEmpty: false },
+        { id: 'g7', name: 'Nonno Gianni', status: 'yes', seat: 7, diets: [], isEmpty: false },
+        { id: 'g8', name: 'Zia Anna', status: 'yes', seat: 8, diets: [], isEmpty: false },
+        { id: 'g9', name: 'Davide', status: 'maybe', seat: 9, diets: [], isEmpty: false },
+        { id: 'g10', name: 'Sofia', status: 'maybe', seat: 10, diets: ['lactose'], isEmpty: false },
+        { id: 'g11', name: 'Matteo', status: 'no', seat: 11, diets: [], isEmpty: false },
+        { id: 'g12', name: 'Leo', status: 'yes', seat: 12, diets: ['kid', 'sober'], isEmpty: false }
       ],
       items: [
         { id: 'i1', category: 'antipasti', name: 'Tagliere di salumi, formaggi e miele', type: 'buy', personId: 'g4', note: 'Con gnocco fritto', likes: 3, liked: false, bought: false },
@@ -2335,6 +2565,7 @@
     };
 
     let state = loadState();
+    let myGuestId = localStorage.getItem(WHOAMI_KEY) || null;
     let isSaving = false;
     let activeTab = 'menu';
     let selectedCategory = 'all';
@@ -2344,6 +2575,8 @@
     let firstSwapGuestId = null;
     let currentItemType = 'cook';
     let currentClaimType = 'cook';
+    let lastDeletedSnapshot = null;
+    let undoTimer = null;
 
     function normalizeState(raw) {
       if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -2352,8 +2585,9 @@
       return {
         updatedAt: raw.updatedAt || Date.now(),
         eventTitle: raw.eventTitle || 'Cena della Vigilia',
-        eventSubtitle: raw.eventSubtitle || '24 Dicembre • Tavolata in famiglia',
-        guests: guests.length > 0 ? guests : JSON.parse(JSON.stringify(DEFAULT_STATE.guests)),
+        eventTime: raw.eventTime || 'Dalle 19:30',
+        eventAddress: raw.eventAddress || 'Via Demonte, Milano',
+        guests: guests.length > 0 ? guests.map(g => ({ ...g, isEmpty: Boolean(g.isEmpty) })) : JSON.parse(JSON.stringify(DEFAULT_STATE.guests)),
         items: items
       };
     }
@@ -2424,6 +2658,71 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       renderAll();
       pushToCloud(state);
+    }
+
+    /* ==========================================================
+       UNDO (ANNULLA ELIMINAZIONE)
+       ========================================================== */
+    function registerUndo(label, snapshotState) {
+      lastDeletedSnapshot = JSON.parse(JSON.stringify(snapshotState));
+      const banner = document.getElementById('undo-banner');
+      document.getElementById('undo-banner-text').textContent = label;
+      banner.classList.add('show');
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => {
+        banner.classList.remove('show');
+        lastDeletedSnapshot = null;
+      }, 5500);
+    }
+
+    function undoLastDelete() {
+      if (!lastDeletedSnapshot) return;
+      state = normalizeState(lastDeletedSnapshot);
+      lastDeletedSnapshot = null;
+      clearTimeout(undoTimer);
+      document.getElementById('undo-banner').classList.remove('show');
+      saveState();
+      showToast('↩ Ripristinato!');
+    }
+
+    /* ==========================================================
+       IDENTITÀ PERSONALE ("CHI SEI TU?")
+       ========================================================== */
+    function getMyGuest() {
+      if (!myGuestId) return null;
+      const g = state.guests.find(x => x.id === myGuestId && !x.isEmpty);
+      if (!g) {
+        myGuestId = null;
+        localStorage.removeItem(WHOAMI_KEY);
+        return null;
+      }
+      return g;
+    }
+
+    function openWhoAmIModal() {
+      const grid = document.getElementById('whoami-grid');
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      grid.innerHTML = realGuests.map(g => `
+        <button type="button" class="whoami-choice-btn ${myGuestId === g.id ? 'selected' : ''}" onclick="selectWhoAmI('${g.id}')">
+          <span>${myGuestId === g.id ? '⭐' : '👤'}</span>
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(g.name)}</span>
+        </button>
+      `).join('');
+      document.getElementById('whoami-modal').classList.add('open');
+    }
+
+    function selectWhoAmI(guestId) {
+      myGuestId = guestId;
+      if (guestId) {
+        localStorage.setItem(WHOAMI_KEY, guestId);
+        const g = getGuestById(guestId);
+        showToast(`👋 Ciao ${g ? g.name : ''}! Profilo impostato`);
+      } else {
+        localStorage.removeItem(WHOAMI_KEY);
+        showToast('Profilo personale rimosso');
+      }
+      closeModal('whoami-modal');
+      renderAll();
     }
 
     function getGuestById(id) {
@@ -2529,9 +2828,9 @@
 
     function updateCountdown() {
       const now = new Date();
-      let target = new Date(now.getFullYear(), 11, 24, 20, 0, 0);
+      let target = new Date(now.getFullYear(), 11, 24, 19, 30, 0);
       if (now > new Date(now.getFullYear(), 11, 25, 23, 59, 59)) {
-        target = new Date(now.getFullYear() + 1, 11, 24, 20, 0, 0);
+        target = new Date(now.getFullYear() + 1, 11, 24, 19, 30, 0);
       }
       const diff = target - now;
       const el = document.getElementById('countdown-pill');
@@ -2542,7 +2841,7 @@
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
-      el.textContent = days > 0 ? `⏳ -${days}g ${hours}h alla Vigilia` : `⏳ -${hours}h ${mins}m a tavola!`;
+      el.textContent = days > 0 ? `⏳ -${days}g ${hours}h` : `⏳ -${hours}h ${mins}m`;
     }
 
     function switchTab(tab) {
@@ -2562,10 +2861,14 @@
       } else if (tab === 'guests') {
         fab.style.display = 'flex';
         fab.innerHTML = '<span>＋</span> Posto Tavola';
-        fab.onclick = () => addGuestSlot();
+        fab.onclick = () => addGuestSlot(false);
       } else {
         fab.style.display = 'none';
       }
+    }
+
+    function getMapsUrl(address) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address || 'Via Demonte, Milano');
     }
 
     function renderAll() {
@@ -2577,10 +2880,27 @@
 
     function renderHeader() {
       document.getElementById('header-event-title').textContent = state.eventTitle;
-      document.getElementById('header-event-subtitle').textContent = state.eventSubtitle;
-      const yesCount = state.guests.filter(g => g.status === 'yes').length;
-      document.getElementById('nav-guests-label').textContent = `Tavola (${yesCount}/${state.guests.length})`;
-      document.getElementById('total-guests-label').textContent = state.guests.length;
+      const timeStr = state.eventTime ? `24 Dic • ${state.eventTime}` : '24 Dicembre';
+      document.getElementById('header-event-subtitle').textContent = timeStr;
+
+      const addr = state.eventAddress || 'Via Demonte, Milano';
+      document.getElementById('header-address-label').textContent = addr;
+      document.getElementById('header-maps-link').href = getMapsUrl(addr);
+
+      const me = getMyGuest();
+      const whoBtn = document.getElementById('btn-whoami');
+      if (me) {
+        whoBtn.textContent = `👤 ${me.name}`;
+        whoBtn.classList.remove('unset');
+      } else {
+        whoBtn.textContent = '👤 Chi sei?';
+        whoBtn.classList.add('unset');
+      }
+
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      const yesCount = realGuests.filter(g => g.status === 'yes').length;
+      document.getElementById('nav-guests-label').textContent = `Tavola (${yesCount}/${realGuests.length})`;
+      document.getElementById('total-guests-label').textContent = realGuests.length;
     }
 
     function handleSearch(val) {
@@ -2665,6 +2985,7 @@
           filteredItems.forEach(item => {
             const person = getGuestById(item.personId);
             const personName = person ? person.name : 'Qualcuno';
+            const isMine = myGuestId && item.personId === myGuestId;
 
             let badgeHtml = '';
             let personTagHtml = '';
@@ -2673,10 +2994,10 @@
 
             if (item.type === 'cook') {
               badgeHtml = `<span class="type-badge type-cook">👨‍🍳 Prepara</span>`;
-              personTagHtml = `<span class="person-tag">👤 ${escapeHtml(personName)}</span>`;
+              personTagHtml = `<span class="person-tag ${isMine ? 'is-me' : ''}">${isMine ? '⭐ Tu (' + escapeHtml(personName) + ')' : '👤 ' + escapeHtml(personName)}</span>`;
             } else if (item.type === 'buy') {
               badgeHtml = `<span class="type-badge type-buy">🛍️ Compra (già preso)</span>`;
-              personTagHtml = `<span class="person-tag">👤 ${escapeHtml(personName)}</span>`;
+              personTagHtml = `<span class="person-tag ${isMine ? 'is-me' : ''}">${isMine ? '⭐ Tu (' + escapeHtml(personName) + ')' : '👤 ' + escapeHtml(personName)}</span>`;
             } else if (item.type === 'tobuy') {
               cardExtraClass = 'card-tobuy';
               badgeHtml = `<span class="type-badge type-tobuy">🛒 Da comprare</span>`;
@@ -2763,7 +3084,11 @@
       `;
 
       const sel = document.getElementById('claim-person-select');
-      sel.innerHTML = state.guests.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      sel.innerHTML = realGuests.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+      if (myGuestId && realGuests.some(g => g.id === myGuestId)) {
+        sel.value = myGuestId;
+      }
 
       selectClaimType(defaultType);
       document.getElementById('claim-modal').classList.add('open');
@@ -2845,6 +3170,16 @@
       saveState();
     }
 
+    function addTwoSeats() {
+      const base = state.guests.length;
+      state.guests.push(
+        { id: 'g_' + Date.now() + '_1', name: `Ospite ${base + 1}`, status: 'yes', seat: base + 1, diets: [], isEmpty: false },
+        { id: 'g_' + Date.now() + '_2', name: `Ospite ${base + 2}`, status: 'yes', seat: base + 2, diets: [], isEmpty: false }
+      );
+      saveState();
+      showToast('🪑 Aggiunti 2 posti al tavolo!');
+    }
+
     function renderGuestsView() {
       const sorted = [...state.guests].sort((a, b) => (a.seat || 99) - (b.seat || 99));
       sorted.forEach((g, idx) => { g.seat = idx + 1; });
@@ -2859,15 +3194,28 @@
 
       const renderSeatNode = (g) => {
         if (!g) return '';
+        const isSwapSel = firstSwapGuestId === g.id;
+
+        if (g.isEmpty) {
+          return `
+            <div class="seat-node is-empty-seat ${isSwapSel ? 'swap-selected' : ''}" onclick="handleSeatClick('${g.id}')">
+              <span class="seat-num">#${g.seat}</span>
+              <div class="seat-avatar status-empty">🪑</div>
+              <span class="seat-name" style="color:var(--ink-faint);">Libero</span>
+              <div class="seat-icons">&nbsp;</div>
+            </div>
+          `;
+        }
+
+        const isMe = myGuestId && g.id === myGuestId;
         const dishCount = state.items.filter(i => i.personId === g.id && isItemCovered(i)).length;
         const dietIcons = (g.diets || [])
           .map(dId => (DIET_OPTIONS.find(o => o.id === dId) || {}).short || '')
           .join('');
-        const isSwapSel = firstSwapGuestId === g.id;
 
         return `
-          <div class="seat-node status-${g.status} ${isSwapSel ? 'swap-selected' : ''}" onclick="handleSeatClick('${g.id}')">
-            <span class="seat-num">#${g.seat}</span>
+          <div class="seat-node status-${g.status} ${isMe ? 'is-me-seat' : ''} ${isSwapSel ? 'swap-selected' : ''}" onclick="handleSeatClick('${g.id}')">
+            <span class="seat-num ${isMe ? 'me-badge' : ''}">${isMe ? 'TU' : '#' + g.seat}</span>
             ${dishCount > 0 ? `<span class="seat-dishes-badge">🍽️${dishCount}</span>` : ''}
             <div class="seat-avatar status-${g.status}">${getInitials(g.name)}</div>
             <span class="seat-name">${escapeHtml(g.name)}</span>
@@ -2876,7 +3224,7 @@
         `;
       };
 
-      const yesCount = state.guests.filter(g => g.status === 'yes').length;
+      const yesCount = state.guests.filter(g => !g.isEmpty && g.status === 'yes').length;
 
       gridEl.innerHTML = `
         <div class="head-seat-top">${renderSeatNode(topGuest)}</div>
@@ -2893,20 +3241,41 @@
 
       const listEl = document.getElementById('guest-list-container');
       listEl.innerHTML = sorted.map(g => {
+        if (g.isEmpty) {
+          return `
+            <div class="guest-card is-empty-card" onclick="openGuestModal('${g.id}')">
+              <div class="guest-info">
+                <div class="guest-avatar" style="border: 1.5px dashed var(--ink-faint); background: transparent;">
+                  🪑
+                  <span class="guest-seat-pill">#${g.seat}</span>
+                </div>
+                <div style="min-width: 0;">
+                  <div class="guest-name-row" style="color: var(--ink-muted);">Posto vuoto / Sedia libera</div>
+                  <div class="guest-sub">Tocca per assegnare un ospite o rimuovere</div>
+                </div>
+              </div>
+              <span style="font-size:0.78rem; color:var(--ink-faint); font-weight:700;">Modifica →</span>
+            </div>
+          `;
+        }
+
+        const isMe = myGuestId && g.id === myGuestId;
         const dishCount = state.items.filter(i => i.personId === g.id && isItemCovered(i)).length;
         const dietLabels = (g.diets || [])
           .map(dId => (DIET_OPTIONS.find(o => o.id === dId) || {}).label || '')
           .filter(Boolean);
 
         return `
-          <div class="guest-card">
+          <div class="guest-card ${isMe ? 'is-me-card' : ''}">
             <div class="guest-info" onclick="openGuestModal('${g.id}')">
               <div class="guest-avatar">
                 ${getInitials(g.name)}
                 <span class="guest-seat-pill">#${g.seat}</span>
               </div>
               <div style="min-width: 0;">
-                <div class="guest-name-row">${escapeHtml(g.name)}</div>
+                <div class="guest-name-row">
+                  ${escapeHtml(g.name)} ${isMe ? '<span style="font-size:0.7rem; background:var(--gold-soft); color:var(--gold); padding:1px 6px; border-radius:6px; border:1px solid rgba(212,175,55,0.5);">TU</span>' : ''}
+                </div>
                 <div class="guest-sub">
                   <span>🍽️ ${dishCount} ${dishCount === 1 ? 'portata' : 'portate'}</span>
                   ${dietLabels.map(l => `<span>• ${l}</span>`).join('')}
@@ -2931,23 +3300,81 @@
       }
     }
 
-    function addGuestSlot() {
+    function addGuestSlot(isEmpty = false) {
       const nextNum = state.guests.length + 1;
       const newGuest = {
         id: 'g_' + Date.now(),
-        name: `Ospite ${nextNum}`,
+        name: isEmpty ? 'Sedia libera' : `Ospite ${nextNum}`,
         status: 'yes',
         seat: nextNum,
-        diets: []
+        diets: [],
+        isEmpty: isEmpty
       };
       state.guests.push(newGuest);
       saveState();
-      openGuestModal(newGuest.id);
+      if (!isEmpty) {
+        openGuestModal(newGuest.id);
+      } else {
+        showToast('🪑 Sedia vuota aggiunta al tavolo');
+      }
     }
 
     function renderSummaryView() {
-      const yesCount = state.guests.filter(g => g.status === 'yes').length;
-      const maybeCount = state.guests.filter(g => g.status === 'maybe').length;
+      // 1. RIQUADRO "I MIEI IMPEGNI"
+      const me = getMyGuest();
+      const myDutiesEl = document.getElementById('my-duties-card');
+
+      if (!me) {
+        myDutiesEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:0.96rem; color:var(--ink);">👤 Chi sei tu?</div>
+              <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:2px;">
+                Seleziona il tuo nome per vedere qui il promemoria personale di cosa devi preparare o comprare.
+              </div>
+            </div>
+            <button class="tool-chip primary-chip" onclick="openWhoAmIModal()">Scegli nome</button>
+          </div>
+        `;
+      } else {
+        const myConfirmed = state.items.filter(i => i.personId === me.id && isItemCovered(i));
+        const myWishes = state.items.filter(i => i.personId === me.id && i.type === 'wish');
+
+        let dutiesBody = '';
+        if (myConfirmed.length === 0) {
+          dutiesBody = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Non hai ancora piatti o acquisti assegnati a tuo nome. Vai su <strong>Portate</strong> per aggiungerne uno!</p>`;
+        } else {
+          dutiesBody = myConfirmed.map(it => {
+            const actionLabel = it.type === 'cook' ? '👨‍🍳 Prepara' : '🛍️ Compra';
+            return `
+              <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); font-size:0.88rem;">
+                <div>
+                  <strong>${escapeHtml(it.name)}</strong>
+                  ${it.note ? `<span style="font-size:0.78rem; color:var(--ink-muted);"> (${escapeHtml(it.note)})</span>` : ''}
+                </div>
+                <span class="type-badge ${it.type === 'cook' ? 'type-cook' : 'type-buy'}">${actionLabel}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        if (myWishes.length > 0) {
+          dutiesBody += `<div style="font-size:0.76rem; color:var(--gold); margin-top:8px;">✨ Desideri in attesa che qualcuno si offra: ${myWishes.map(w => escapeHtml(w.name)).join(', ')}</div>`;
+        }
+
+        myDutiesEl.innerHTML = `
+          <h3 class="panel-title">
+            <span>⭐ I miei impegni (${escapeHtml(me.name)})</span>
+            <button class="tool-chip" style="padding:3px 8px; font-size:0.72rem;" onclick="openWhoAmIModal()">Cambia</button>
+          </h3>
+          ${dutiesBody}
+        `;
+      }
+
+      // 2. STATISTICHE
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      const yesCount = realGuests.filter(g => g.status === 'yes').length;
+      const maybeCount = realGuests.filter(g => g.status === 'maybe').length;
       const confirmedDishes = state.items.filter(i => isItemCovered(i)).length;
       const openCount = state.items.filter(i => i.type === 'wish' || i.type === 'tobuy').length;
 
@@ -2966,6 +3393,24 @@
         </div>
       `;
 
+      // 3. ORARIO & INDIRIZZO CLICCABILE
+      const addr = state.eventAddress || 'Via Demonte, Milano';
+      const timeStr = state.eventTime || 'Dalle 19:30';
+      document.getElementById('event-location-card').innerHTML = `
+        <h3 class="panel-title">
+          <span>📍 Dove e Quando</span>
+          <button class="tool-chip" style="padding:3px 8px; font-size:0.72rem;" onclick="openEventModal()">✎ Modifica</button>
+        </h3>
+        <div style="font-size:0.9rem; color:var(--ink);">
+          <div>🗓️ <strong>24 Dicembre</strong> • <strong>${escapeHtml(timeStr)}</strong></div>
+          <div style="margin-top:4px; color:var(--ink-muted);">🏠 ${escapeHtml(addr)}</div>
+        </div>
+        <a class="maps-btn" href="${getMapsUrl(addr)}" target="_blank" rel="noopener">
+          📍 Apri in Google Maps
+        </a>
+      `;
+
+      // 4. ALERT PORTATE MANCANTI
       const mainCats = CATEGORIES.filter(c => c.id !== 'altro');
       const emptyCats = mainCats.filter(
         c => state.items.filter(i => i.category === c.id && isItemCovered(i)).length === 0
@@ -2985,7 +3430,7 @@
         `;
       }
 
-      // LISTA DELLA SPESA: SOLO prodotti "Da comprare" (tobuy)
+      // 5. LISTA DELLA SPESA (SOLO DA COMPRARE)
       const toBuyItems = state.items.filter(i => i.type === 'tobuy');
       const shopEl = document.getElementById('shopping-list-container');
 
@@ -3011,8 +3456,8 @@
         }).join('');
       }
 
-      // ALLERGIE
-      const activeGuests = state.guests.filter(g => g.status !== 'no');
+      // 6. ALLERGIE
+      const activeGuests = realGuests.filter(g => g.status !== 'no');
       const guestsWithDiets = activeGuests.filter(g => g.diets && g.diets.length > 0);
       const dietEl = document.getElementById('dietary-summary-container');
 
@@ -3046,7 +3491,8 @@
       catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.label}</option>`).join('');
 
       const personSelect = document.getElementById('item-person');
-      personSelect.innerHTML = state.guests.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      personSelect.innerHTML = realGuests.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
 
       const delBtn = document.getElementById('delete-item-btn');
 
@@ -3058,7 +3504,7 @@
         catSelect.value = item.category;
         document.getElementById('item-name').value = item.name;
         document.getElementById('item-note').value = item.note || '';
-        personSelect.value = item.personId || (state.guests[0] && state.guests[0].id);
+        personSelect.value = item.personId || (realGuests[0] && realGuests[0].id);
         selectItemType(item.type);
         delBtn.style.display = 'block';
       } else {
@@ -3067,6 +3513,9 @@
         catSelect.value = prefillCategory || (selectedCategory !== 'all' ? selectedCategory : 'antipasti');
         document.getElementById('item-name').value = '';
         document.getElementById('item-note').value = '';
+        if (myGuestId && realGuests.some(g => g.id === myGuestId)) {
+          personSelect.value = myGuestId;
+        }
         selectItemType('cook');
         delBtn.style.display = 'none';
       }
@@ -3130,10 +3579,25 @@
 
     function deleteMenuItem() {
       const id = document.getElementById('item-id').value;
+      const target = state.items.find(i => i.id === id);
+      if (target) {
+        registerUndo(`"${target.name}" eliminato`, state);
+      }
       state.items = state.items.filter(i => i.id !== id);
       closeModal('item-modal');
       saveState();
-      showToast('Voce eliminata');
+    }
+
+    function toggleEmptySeatFields(isEmpty) {
+      document.getElementById('guest-status-group').style.display = isEmpty ? 'none' : 'block';
+      document.getElementById('guest-diet-group').style.display = isEmpty ? 'none' : 'block';
+      document.getElementById('guest-dishes-group').style.display = isEmpty ? 'none' : 'block';
+      const nameInp = document.getElementById('guest-name');
+      if (isEmpty && !nameInp.value.trim()) {
+        nameInp.value = 'Sedia libera';
+      } else if (!isEmpty && nameInp.value === 'Sedia libera') {
+        nameInp.value = '';
+      }
     }
 
     function openGuestModal(guestId) {
@@ -3141,8 +3605,10 @@
       if (!g) return;
 
       document.getElementById('guest-id').value = g.id;
+      document.getElementById('guest-is-empty').checked = Boolean(g.isEmpty);
       document.getElementById('guest-name').value = g.name;
       document.getElementById('guest-status').value = g.status;
+      toggleEmptySeatFields(Boolean(g.isEmpty));
 
       const seatSel = document.getElementById('guest-seat');
       seatSel.innerHTML = state.guests.map((_, idx) => {
@@ -3181,6 +3647,7 @@
       const g = getGuestById(id);
       if (!g) return;
 
+      const isEmpty = document.getElementById('guest-is-empty').checked;
       const newSeat = parseInt(document.getElementById('guest-seat').value, 10);
       if (newSeat && newSeat !== g.seat) {
         const other = state.guests.find(x => x.seat === newSeat && x.id !== g.id);
@@ -3188,37 +3655,43 @@
         g.seat = newSeat;
       }
 
-      g.name = document.getElementById('guest-name').value.trim() || g.name;
-      g.status = document.getElementById('guest-status').value;
-      g.diets = Array.from(document.querySelectorAll('#guest-diet-chips .diet-chip.selected'))
+      g.isEmpty = isEmpty;
+      g.name = document.getElementById('guest-name').value.trim() || (isEmpty ? 'Sedia libera' : g.name);
+      g.status = isEmpty ? 'no' : document.getElementById('guest-status').value;
+      g.diets = isEmpty ? [] : Array.from(document.querySelectorAll('#guest-diet-chips .diet-chip.selected'))
         .map(btn => btn.dataset.diet);
 
       closeModal('guest-modal');
       saveState();
-      showToast('Scheda invitato aggiornata');
+      showToast('Posto aggiornato');
     }
 
     function removeGuestSlot() {
       const id = document.getElementById('guest-id').value;
+      const target = getGuestById(id);
+      if (target) {
+        registerUndo(`Posto "${target.name}" rimosso`, state);
+      }
       state.guests = state.guests.filter(g => g.id !== id);
       closeModal('guest-modal');
       saveState();
-      showToast('Posto rimosso');
     }
 
     function openEventModal() {
       document.getElementById('input-event-title').value = state.eventTitle;
-      document.getElementById('input-event-subtitle').value = state.eventSubtitle;
+      document.getElementById('input-event-time').value = state.eventTime || 'Dalle 19:30';
+      document.getElementById('input-event-address').value = state.eventAddress || 'Via Demonte, Milano';
       document.getElementById('event-modal').classList.add('open');
     }
 
     function saveEventMeta(e) {
       e.preventDefault();
       state.eventTitle = document.getElementById('input-event-title').value.trim() || 'Cena della Vigilia';
-      state.eventSubtitle = document.getElementById('input-event-subtitle').value.trim();
+      state.eventTime = document.getElementById('input-event-time').value.trim();
+      state.eventAddress = document.getElementById('input-event-address').value.trim();
       closeModal('event-modal');
       saveState();
-      showToast('Intestazione aggiornata');
+      showToast('Dettagli evento aggiornati');
     }
 
     function closeModal(id) {
@@ -3232,7 +3705,7 @@
     function openPresentationMode() {
       const overlay = document.getElementById('presentation-overlay');
       const content = document.getElementById('presentation-content');
-      const yesCount = state.guests.filter(g => g.status === 'yes').length;
+      const yesCount = state.guests.filter(g => !g.isEmpty && g.status === 'yes').length;
 
       let coursesHtml = '';
       CATEGORIES.forEach(cat => {
@@ -3257,12 +3730,14 @@
         `;
       });
 
+      const subLine = [state.eventTime, state.eventAddress].filter(Boolean).join(' • ');
+
       content.innerHTML = `
         <div style="font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:#8B1E24; font-weight:700;">
           Menu delle Feste • 24 Dicembre
         </div>
         <h1 style="font-size:2.1rem; margin:8px 0 4px; color:#1C1917;">${escapeHtml(state.eventTitle)}</h1>
-        <div style="font-size:0.9rem; color:#6B5E57; font-style:italic;">${escapeHtml(state.eventSubtitle)}</div>
+        <div style="font-size:0.9rem; color:#6B5E57; font-style:italic;">${escapeHtml(subLine)}</div>
         <div class="menu-ornament">✦ ❖ ✦</div>
         ${coursesHtml || '<p style="font-style:italic; color:#6B5E57;">Nessuna portata confermata nel menu.</p>'}
         <div class="menu-ornament">✦ ❖ ✦</div>
@@ -3279,7 +3754,7 @@
     }
 
     function exportMenuImage() {
-      const yesCount = state.guests.filter(g => g.status === 'yes').length;
+      const yesCount = state.guests.filter(g => !g.isEmpty && g.status === 'yes').length;
       const activeCourses = CATEGORIES.map(cat => ({
         label: cat.label.toUpperCase(),
         dishes: state.items.filter(i => i.category === cat.id && isItemCovered(i))
@@ -3315,9 +3790,10 @@
       ctx.font = 'bold 54px Georgia, serif';
       ctx.fillText(state.eventTitle, W / 2, 178);
 
+      const subLine = [state.eventTime, state.eventAddress].filter(Boolean).join('  •  ');
       ctx.fillStyle = '#6B5E57';
       ctx.font = 'italic 24px Georgia, serif';
-      ctx.fillText(state.eventSubtitle, W / 2, 222);
+      ctx.fillText(subLine, W / 2, 222);
 
       ctx.fillStyle = '#C5A059';
       ctx.font = '26px Georgia, serif';
@@ -3360,8 +3836,8 @@
             y += 30;
             ctx.fillStyle = '#6B5E57';
             ctx.font = 'italic 20px Georgia, serif';
-            const subLine = `${d.note ? d.note + '  •  ' : ''}a cura di ${chefName}`;
-            ctx.fillText(subLine, W / 2, y);
+            const subDishLine = `${d.note ? d.note + '  •  ' : ''}a cura di ${chefName}`;
+            ctx.fillText(subDishLine, W / 2, y);
 
             y += 46;
           });
@@ -3388,7 +3864,7 @@
 
     function openPlaceCards() {
       const activeGuests = [...state.guests]
-        .filter(g => g.status !== 'no')
+        .filter(g => !g.isEmpty && g.status !== 'no')
         .sort((a, b) => (a.seat || 99) - (b.seat || 99));
 
       const grid = document.getElementById('placecards-grid');
@@ -3418,17 +3894,20 @@
     }
 
     function copyWhatsAppSummary() {
-      const yesGuests = state.guests.filter(g => g.status === 'yes');
-      const maybeGuests = state.guests.filter(g => g.status === 'maybe');
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      const yesGuests = realGuests.filter(g => g.status === 'yes');
+      const maybeGuests = realGuests.filter(g => g.status === 'maybe');
 
       let text = `🎄 *${state.eventTitle.toUpperCase()}*\n`;
-      if (state.eventSubtitle) text += `_${state.eventSubtitle}_\n`;
+      if (state.eventTime) text += `🕒 *Orario:* ${state.eventTime}\n`;
+      if (state.eventAddress) text += `📍 *Dove:* ${state.eventAddress} (${getMapsUrl(state.eventAddress)})\n`;
+
       text += `\n👥 *PRESENTI (${yesGuests.length}):* ${yesGuests.map(g => g.name).join(', ')}\n`;
       if (maybeGuests.length > 0) {
         text += `🤔 *FORSE (${maybeGuests.length}):* ${maybeGuests.map(g => g.name).join(', ')}\n`;
       }
 
-      const dietNotes = state.guests
+      const dietNotes = realGuests
         .filter(g => g.status !== 'no' && g.diets && g.diets.length > 0)
         .map(g => `${g.name} (${g.diets.map(d => (DIET_OPTIONS.find(o => o.id === d) || {}).label).join(', ')})`);
       if (dietNotes.length > 0) {
@@ -3496,7 +3975,4000 @@
     updateCountdown();
     setInterval(updateCountdown, 30000);
     renderAll();
-    pullFromCloud(false);
+    pullFromCloud(false).then(() => {
+      if (!myGuestId) {
+        setTimeout(() => openWhoAmIModal(), 450);
+      }
+    });
+
+    setInterval(() => pullFromCloud(false), 4000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) pullFromCloud(false);
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Vigilia 24 Dicembre • Tavolata & Menu</title>
+
+  <!-- PWA & Mobile Meta Tags -->
+  <meta name="theme-color" content="#691419" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Natale 2026" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Organizzatore condiviso per la Cena della Vigilia del 24 Dicembre." />
+
+  <!-- Icona SVG inline -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%237F1D1D'/%3E%3Ccircle cx='256' cy='256' r='205' fill='none' stroke='%23D4AF37' stroke-width='8'/%3E%3Cpath d='M256 105 L325 225 H285 L345 325 H275 V395 H237 V325 H167 L227 225 H187 Z' fill='%231B4332' stroke='%23FBF9F5' stroke-width='6' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='96' r='16' fill='%23D4AF37'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%237F1D1D'/%3E%3Cpath d='M256 105 L325 225 H285 L345 325 H275 V395 H237 V325 H167 L227 225 H187 Z' fill='%231B4332' stroke='%23FBF9F5' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F2ECE1;
+      --bg-glass: rgba(250, 247, 242, 0.92);
+      --primary-red: #8B1E24;
+      --primary-red-dark: #5E1116;
+      --primary-red-soft: #FDF2F2;
+      --pine-green: #1B4332;
+      --pine-green-light: #2D6A4F;
+      --pine-green-soft: #ECFDF5;
+      --gold: #B45309;
+      --gold-accent: #D4AF37;
+      --gold-soft: #FFFBEB;
+      --ink: #1C1917;
+      --ink-muted: #57534E;
+      --ink-faint: #A8A29E;
+      --border: #E6DFD3;
+      --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 10px 28px rgba(28, 25, 23, 0.09);
+      --shadow-lg: 0 20px 44px rgba(28, 25, 23, 0.22);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.dark-mode {
+      --bg-cream: #130F0E;
+      --bg-card: #1E1816;
+      --bg-subtle: #2A211E;
+      --bg-glass: rgba(19, 15, 14, 0.92);
+      --primary-red: #C83E46;
+      --primary-red-dark: #8B1E24;
+      --primary-red-soft: rgba(200, 62, 70, 0.16);
+      --pine-green: #34D399;
+      --pine-green-soft: rgba(52, 211, 153, 0.14);
+      --gold: #FBBF24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --ink: #F5F2EB;
+      --ink-muted: #B8B0A4;
+      --ink-faint: #787066;
+      --border: #332925;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    input, select, textarea {
+      font-size: 16px !important;
+      font-family: inherit;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+    #snow-canvas.hidden {
+      opacity: 0;
+    }
+
+    .app-shell {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: calc(96px + var(--safe-bottom));
+      position: relative;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #8B1E24, #581115);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(139, 30, 36, 0.28);
+    }
+
+    .event-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .event-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .event-subtitle {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin: 1px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .sync-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #B45309;
+      cursor: pointer;
+    }
+
+    .sync-badge.live {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .sync-badge.err {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .whoami-pill {
+      border: 1px solid var(--gold-accent);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      max-width: 112px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .whoami-pill.unset {
+      background: #8B1E24;
+      color: #FFF;
+      border-color: #8B1E24;
+      animation: softPulse 2s infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .icon-toggle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .icon-toggle-btn.active {
+      border-color: var(--gold-accent);
+      background: var(--gold-soft);
+    }
+
+    .icon-toggle-btn.music-playing {
+      border-color: #8B1E24;
+      background: var(--primary-red-soft);
+      animation: musicPulse 1.4s infinite ease-in-out;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09); }
+    }
+
+    /* Music Player Mini Bar */
+    .music-bar {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(139, 30, 36, 0.08), rgba(212, 175, 55, 0.12));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+
+    .music-bar.open {
+      display: flex;
+    }
+
+    .music-song-select {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem !important;
+      font-weight: 600;
+    }
+
+    .music-ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .music-ctrl-btn.stop-btn {
+      background: #8B1E24;
+      color: #FFF;
+      border-color: #8B1E24;
+    }
+
+    /* Info & Countdown Ribbon */
+    .countdown-ribbon {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-pill {
+      color: var(--gold);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .location-mini-link {
+      color: var(--pine-green);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--pine-green-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Hero Carta del Menu */
+    .elegant-menu-hero {
+      background: linear-gradient(135deg, #241310 0%, #581519 52%, #8B1E24 100%);
+      border: 1.5px solid #D4AF37;
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      color: #FCF9F2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(139, 30, 36, 0.25);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease;
+    }
+
+    .elegant-menu-hero:active {
+      transform: scale(0.985);
+    }
+
+    .elegant-menu-hero::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 15px;
+      pointer-events: none;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .hero-emblem {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(252, 249, 242, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+
+    .hero-kicker {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: #FDE68A;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 2px;
+      color: #FFFFFF;
+    }
+
+    .hero-desc {
+      font-size: 0.75rem;
+      color: rgba(252, 249, 242, 0.85);
+      margin: 0;
+    }
+
+    .hero-cta-badge {
+      background: #FCF9F2;
+      color: #8B1E24;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .view-section {
+      display: none;
+      padding: 14px 16px 24px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary-red);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-faint);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill.active {
+      background: var(--primary-red);
+      color: #FFF;
+      border-color: var(--primary-red);
+      box-shadow: 0 3px 10px rgba(139, 30, 36, 0.22);
+    }
+
+    .cat-count {
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.14);
+    }
+
+    .cat-pill.active .cat-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFF;
+    }
+
+    .category-group {
+      margin-bottom: 22px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .category-title {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-inline-btn {
+      border: none;
+      background: var(--primary-red-soft);
+      color: var(--primary-red);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: transform 0.12s ease;
+    }
+
+    .menu-card.card-wish {
+      border: 1.5px dashed rgba(180, 83, 9, 0.45);
+      background: linear-gradient(180deg, var(--bg-card) 0%, rgba(255, 251, 235, 0.45) 100%);
+    }
+
+    body.dark-mode .menu-card.card-wish {
+      background: linear-gradient(180deg, var(--bg-card) 0%, rgba(251, 191, 36, 0.06) 100%);
+    }
+
+    .menu-card.card-tobuy {
+      border-left: 4px solid #D97706;
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--ink);
+      margin: 0 0 4px;
+      word-break: break-word;
+    }
+
+    .item-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+
+    .item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .type-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .type-cook {
+      background: var(--pine-green-soft);
+      color: var(--pine-green);
+    }
+
+    .type-buy {
+      background: rgba(29, 78, 216, 0.12);
+      color: #2563EB;
+    }
+
+    .type-tobuy {
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid rgba(180, 83, 9, 0.35);
+    }
+
+    .type-wish {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px dashed rgba(180, 83, 9, 0.5);
+    }
+
+    .person-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .person-tag.is-me {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .claim-box {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .claim-hint {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .claim-btn {
+      border: none;
+      background: #1B4332;
+      color: #FFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.25);
+    }
+
+    .claim-btn.buy-claim {
+      background: #B45309;
+      box-shadow: 0 2px 6px rgba(180, 83, 9, 0.25);
+    }
+
+    .item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .like-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .like-btn.liked {
+      background: var(--primary-red-soft);
+      border-color: rgba(139, 30, 36, 0.3);
+      color: var(--primary-red);
+    }
+
+    .edit-mini-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-faint);
+      font-size: 0.85rem;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-ctrl {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-card);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-tools {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .tool-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tool-chip.active-swap {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .tool-chip.primary-chip {
+      background: var(--primary-red);
+      color: #FFF;
+      border-color: var(--primary-red);
+    }
+
+    .table-stage {
+      background: radial-gradient(circle at center, #F5EFE6 0%, #E7DCCB 100%);
+      border: 1px solid #DFD3C3;
+      border-radius: 22px;
+      padding: 18px 8px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    body.dark-mode .table-stage {
+      background: radial-gradient(circle at center, #261F1C 0%, #191412 100%);
+      border-color: #3A302B;
+    }
+
+    .swap-banner {
+      background: var(--gold-soft);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .table-grid {
+      display: grid;
+      grid-template-columns: 94px 1fr 94px;
+      grid-template-rows: auto 1fr auto;
+      gap: 7px;
+      align-items: center;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .head-seat-top, .head-seat-bottom {
+      grid-column: 1 / 4;
+      display: flex;
+      justify-content: center;
+    }
+
+    .side-seats-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    .dining-table-surface {
+      height: 100%;
+      min-height: 320px;
+      background: linear-gradient(180deg, #1B4332 0%, #122E22 100%);
+      border-radius: 30px;
+      border: 4px solid #D4AF37;
+      box-shadow: 0 12px 28px rgba(20, 51, 38, 0.32), inset 0 0 24px rgba(0, 0, 0, 0.3);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 6px;
+      overflow: hidden;
+    }
+
+    .table-runner {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 36%;
+      background: linear-gradient(180deg, #8B1E24 0%, #5E1116 100%);
+      border-left: 1.5px solid #D4AF37;
+      border-right: 1.5px solid #D4AF37;
+      opacity: 0.94;
+    }
+
+    .centerpiece-item {
+      position: relative;
+      z-index: 2;
+      background: rgba(251, 249, 245, 0.96);
+      border: 1.5px solid #D4AF37;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #8B1E24;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .centerpiece-candle {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FEF3C7 0%, #F59E0B 65%, #B45309 100%);
+      border: 2px solid #FFFBEB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.75);
+      animation: flicker 2.8s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1); box-shadow: 0 0 18px rgba(251, 191, 36, 0.65); }
+      100% { transform: scale(1.05); box-shadow: 0 0 26px rgba(251, 191, 36, 0.9); }
+    }
+
+    .seat-node {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 5px 5px;
+      width: 92px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+
+    .seat-node:active {
+      transform: scale(0.95);
+    }
+
+    .seat-node.is-me-seat {
+      border: 2px solid #D4AF37;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28), var(--shadow-sm);
+    }
+
+    .seat-node.swap-selected {
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+      transform: scale(1.04);
+    }
+
+    .seat-node.status-no {
+      opacity: 0.52;
+    }
+
+    .seat-node.is-empty-seat {
+      background: transparent;
+      border: 1.5px dashed var(--ink-faint);
+      box-shadow: none;
+      opacity: 0.72;
+    }
+
+    .seat-num {
+      position: absolute;
+      top: -7px;
+      left: 5px;
+      background: #1C1917;
+      color: #FFF;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .seat-num.me-badge {
+      background: #B45309;
+    }
+
+    .seat-dishes-badge {
+      position: absolute;
+      top: -7px;
+      right: 5px;
+      background: #8B1E24;
+      color: #FFF;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .seat-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 2px auto 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    .seat-avatar.status-yes { background: #1B4332; }
+    .seat-avatar.status-maybe { background: #D97706; }
+    .seat-avatar.status-no { background: #A8A29E; }
+    .seat-avatar.status-empty { background: transparent; border: 1.5px dashed var(--ink-faint); color: var(--ink-faint); }
+
+    .seat-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .seat-icons {
+      font-size: 0.63rem;
+      min-height: 12px;
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+
+    .table-legend {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .guest-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .guest-card.is-me-card {
+      border: 1.5px solid #D4AF37;
+    }
+
+    .guest-card.is-empty-card {
+      border-style: dashed;
+      opacity: 0.82;
+    }
+
+    .guest-info {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .guest-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .guest-seat-pill {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      background: #1C1917;
+      color: #FFF;
+      font-size: 0.6rem;
+      padding: 1px 4px;
+      border-radius: 6px;
+    }
+
+    .guest-name-row {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guest-sub {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .status-pills {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .st-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .st-btn.active-yes {
+      background: #1B4332;
+      color: #FFF;
+      border-color: #1B4332;
+    }
+
+    .st-btn.active-maybe {
+      background: #D97706;
+      color: #FFF;
+      border-color: #D97706;
+    }
+
+    .st-btn.active-no {
+      background: #78716C;
+      color: #FFF;
+      border-color: #78716C;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary-red);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-card.my-duties-card {
+      border: 1.5px solid #D4AF37;
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--gold-soft) 100%);
+    }
+
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .big-action-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 13px 12px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .big-action-btn.featured {
+      grid-column: 1 / 3;
+      background: linear-gradient(135deg, #8B1E24, #5E1116);
+      color: #FFF;
+      border: 1.5px solid #D4AF37;
+    }
+
+    .big-action-btn.green-featured {
+      background: linear-gradient(135deg, #1B4332, #122E22);
+      color: #FFF;
+      border: none;
+    }
+
+    .big-action-icon {
+      font-size: 1.3rem;
+    }
+
+    .big-action-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .big-action-sub {
+      font-size: 0.74rem;
+      opacity: 0.85;
+    }
+
+    .alert-strip {
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .maps-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1B4332;
+      color: #FFF;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-top: 8px;
+      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.25);
+    }
+
+    .shopping-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .shopping-row:last-child {
+      border-bottom: none;
+    }
+
+    .shopping-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .shopping-row.bought .shopping-left {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .shop-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #B45309;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+      color: #FFF;
+    }
+
+    .shopping-row.bought .shop-check {
+      background: var(--pine-green);
+      border-color: var(--pine-green);
+    }
+
+    .shop-claim-mini {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .fab-btn {
+      position: fixed;
+      right: 18px;
+      bottom: calc(80px + var(--safe-bottom));
+      z-index: 45;
+      background: linear-gradient(135deg, #8B1E24, #5E1116);
+      color: #FFF;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 999px;
+      padding: 13px 19px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(139, 30, 36, 0.42);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+    }
+
+    /* UNDO BANNER */
+    .undo-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      max-width: 648px;
+      margin: 0 auto;
+      bottom: calc(80px + var(--safe-bottom));
+      z-index: 160;
+      background: #1C1917;
+      color: #FFF;
+      border: 1px solid #D4AF37;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    .undo-banner.show {
+      display: flex;
+    }
+
+    .undo-btn {
+      background: #D4AF37;
+      color: #1C1917;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 7px 6px calc(7px + var(--safe-bottom));
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--primary-red);
+      background: var(--primary-red-soft);
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 12, 11, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .bottom-sheet {
+      background: var(--bg-card);
+      color: var(--ink);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 12px 18px calc(24px + var(--safe-bottom));
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .close-sheet-btn {
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-red);
+    }
+
+    .radio-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .radio-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-cream);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .radio-card small {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .radio-card.selected {
+      border-color: var(--primary-red);
+      background: var(--primary-red-soft);
+      color: var(--primary-red);
+    }
+
+    .whoami-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .whoami-choice-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .whoami-choice-btn.selected {
+      border-color: #D4AF37;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .diet-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .diet-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .diet-chip.selected {
+      background: #1B4332;
+      color: #FFF;
+      border-color: #1B4332;
+    }
+
+    .empty-seat-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: #8B1E24;
+      color: #FFF;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #DC2626;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .presentation-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: #1C1411;
+      overflow-y: auto;
+      display: none;
+      padding: calc(16px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
+    }
+
+    .presentation-overlay.open {
+      display: block;
+    }
+
+    .pres-top-bar {
+      max-width: 620px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background: rgba(28, 20, 17, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .close-pres-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .save-menu-photo-btn {
+      background: linear-gradient(135deg, #D4AF37, #B45309);
+      color: #FFF;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .menu-parchment {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #FCF9F2;
+      color: #291D18;
+      border: 2px solid #C5A059;
+      box-shadow: 0 0 0 6px #FCF9F2, 0 0 0 8px #8B1E24, 0 24px 60px rgba(0, 0, 0, 0.6);
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .menu-ornament {
+      color: #C5A059;
+      font-size: 1.35rem;
+      letter-spacing: 6px;
+      margin: 8px 0;
+    }
+
+    .menu-course-block {
+      margin: 24px 0;
+    }
+
+    .menu-course-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 2.8px;
+      color: #8B1E24;
+      border-bottom: 1px solid rgba(197, 160, 89, 0.55);
+      display: inline-block;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .menu-dish-entry {
+      margin-bottom: 12px;
+    }
+
+    .menu-dish-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #1C1917;
+    }
+
+    .menu-dish-sub {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: #6B5E57;
+    }
+
+    .placecards-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: var(--bg-cream);
+      overflow-y: auto;
+      display: none;
+      padding: calc(16px + var(--safe-top)) 16px 40px;
+    }
+
+    .placecards-overlay.open {
+      display: block;
+    }
+
+    .placecards-grid {
+      max-width: 760px;
+      margin: 16px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .place-card-tent {
+      background: #FFFDF9;
+      border: 2px solid #8B1E24;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .tent-top {
+      padding: 18px 14px;
+      text-align: center;
+      transform: rotate(180deg);
+      background: #FAF5EB;
+      border-top: 1px dashed #B45309;
+    }
+
+    .tent-bottom {
+      padding: 20px 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .tent-fold-line {
+      text-align: center;
+      font-size: 0.65rem;
+      color: #A8A29E;
+      letter-spacing: 2px;
+      background: #F5EFE6;
+      padding: 2px 0;
+      border-top: 1px dashed #C5A059;
+      border-bottom: 1px dashed #C5A059;
+    }
+
+    .tent-guest-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #1C1917;
+      margin: 4px 0;
+    }
+
+    .tent-seat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: #8B1E24;
+      font-weight: 700;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      z-index: 250;
+      pointer-events: none;
+      animation: confettiFall 2.8s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #1C1917;
+      color: #FFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      .placecards-overlay, .placecards-overlay * { visibility: visible; }
+      .placecards-overlay { position: absolute; inset: 0; background: #FFF; padding: 0; }
+      .no-print { display: none !important; }
+      .placecards-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snow-canvas"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <!-- UNDO BANNER -->
+  <div class="undo-banner" id="undo-banner">
+    <span id="undo-banner-text" style="font-size: 0.84rem; font-weight: 600;">Voce eliminata</span>
+    <button class="undo-btn" onclick="undoLastDelete()">↩ Annulla</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand-title-wrap">
+          <div class="brand-badge">🎄</div>
+          <div style="min-width: 0;">
+            <button class="event-title-btn" onclick="openEventModal()" title="Modifica titolo, orario e indirizzo">
+              <h1 class="event-title">
+                <span id="header-event-title">Cena della Vigilia</span>
+                <span style="font-size: 0.78rem; opacity: 0.6;">✎</span>
+              </h1>
+            </button>
+            <div class="event-subtitle">
+              <span id="header-event-subtitle">24 Dicembre • Dalle 19:30</span>
+              <span class="sync-badge" id="sync-status-badge" onclick="forceCloudPull(true)">Connessione...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="whoami-pill unset" id="btn-whoami" onclick="openWhoAmIModal()" title="Seleziona chi sei">
+            👤 Chi sei?
+          </button>
+          <button class="icon-toggle-btn" id="btn-music-toggle" onclick="toggleChristmasMusic()" title="Musica Natalizia">🎵</button>
+          <button class="icon-toggle-btn active" id="btn-snow-toggle" onclick="toggleSnow()" title="Attiva/Disattiva Neve">❄️</button>
+          <button class="icon-toggle-btn" id="btn-theme-toggle" onclick="toggleDarkMode()" title="Tema Notte di Vigilia">🌙</button>
+        </div>
+      </div>
+
+      <!-- Carillon Natalizio Bar -->
+      <div class="music-bar" id="music-bar">
+        <span>🎼</span>
+        <select class="music-song-select" id="music-song-select" onchange="changeChristmasSong(this.value)">
+          <option value="silentNight">Astro del Ciel (Silent Night)</option>
+          <option value="jingleBells">Jingle Bells (Carillon)</option>
+          <option value="tuScendi">Tu scendi dalle stelle</option>
+          <option value="weWish">We Wish You a Merry Christmas</option>
+        </select>
+        <button class="music-ctrl-btn stop-btn" onclick="stopChristmasMusic()">⏹ Stop</button>
+      </div>
+
+      <!-- Countdown & Maps Ribbon -->
+      <div class="countdown-ribbon">
+        <div class="countdown-pill" id="countdown-pill">⏳ Caricamento...</div>
+        <a class="location-mini-link" id="header-maps-link" href="https://www.google.com/maps/search/?api=1&query=Via+Demonte+Milano" target="_blank" rel="noopener">
+          📍 <span id="header-address-label">Via Demonte, Milano</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- VIEW 1: MENU -->
+    <main id="view-menu" class="view-section active">
+      <div class="elegant-menu-hero" onclick="openPresentationMode()">
+        <div class="hero-left">
+          <div class="hero-emblem">📜</div>
+          <div style="min-width: 0;">
+            <div class="hero-kicker">24 Dicembre • Carta Ufficiale</div>
+            <h2 class="hero-title">Guarda il Menu Elegante</h2>
+            <p class="hero-desc">Impaginato su pergamena e scaricabile come foto</p>
+          </div>
+        </div>
+        <span class="hero-cta-badge">Apri →</span>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="menu-search" placeholder="Cerca piatto, bevanda o chi porta cosa..." oninput="handleSearch(this.value)" />
+        <button class="clear-search" id="clear-search-btn" onclick="clearSearch()">✕</button>
+      </div>
+
+      <div class="category-pills" id="category-pills"></div>
+
+      <div id="menu-list-container"></div>
+    </main>
+
+    <!-- VIEW 2: TAVOLATA -->
+    <section id="view-guests" class="view-section">
+      <div class="toolbar-row">
+        <div class="segmented-ctrl">
+          <button class="seg-btn active" id="btn-sub-table" onclick="setGuestSubView('table')">
+            🪑 Tavolo
+          </button>
+          <button class="seg-btn" id="btn-sub-list" onclick="setGuestSubView('list')">
+            📋 Elenco (<span id="total-guests-label">12</span>)
+          </button>
+        </div>
+
+        <div class="table-tools">
+          <button class="tool-chip" id="btn-swap-mode" onclick="toggleSwapMode()">
+            ⇄ Sposta
+          </button>
+          <button class="tool-chip" onclick="addTwoSeats()" title="Aggiungi 2 sedie al tavolo">
+            +2 Sedie
+          </button>
+          <button class="tool-chip primary-chip" onclick="openPlaceCards()">
+            🏷️ Segnaposto
+          </button>
+        </div>
+      </div>
+
+      <div id="guests-table-subview">
+        <div id="swap-banner" class="swap-banner" style="display: none;">
+          Tocca il <strong>primo posto</strong> e poi il <strong>secondo posto</strong> per scambiarli a tavola.
+        </div>
+
+        <div class="table-stage">
+          <div class="table-grid" id="visual-table-grid"></div>
+          <div class="table-legend">
+            <span><i class="legend-dot" style="background:#1B4332;"></i>C'è</span>
+            <span><i class="legend-dot" style="background:#D97706;"></i>Forse</span>
+            <span><i class="legend-dot" style="background:#A8A29E;"></i>No / Vuoto</span>
+            <span>🍽️ N° piatti</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="guests-list-subview" style="display: none;">
+        <div id="guest-list-container"></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+          <button class="btn-primary" style="background: #1B4332;" onclick="addGuestSlot(false)">
+            + Aggiungi Ospite
+          </button>
+          <button class="btn-primary" style="background: #57534E;" onclick="addGuestSlot(true)">
+            + Sedia Vuota
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RIEPILOGO -->
+    <section id="view-summary" class="view-section">
+      <!-- RIQUADRO PERSONALE: I MIEI IMPEGNI -->
+      <div class="panel-card my-duties-card" id="my-duties-card"></div>
+
+      <div class="stats-grid" id="summary-stats-grid"></div>
+
+      <!-- RIQUADRO LUOGO & ORARIO -->
+      <div class="panel-card" id="event-location-card"></div>
+
+      <div class="action-grid">
+        <button class="big-action-btn featured" onclick="openPresentationMode()">
+          <span class="big-action-icon">📜</span>
+          <span class="big-action-label">Carta del Menu Elegante (24 Dicembre)</span>
+          <span class="big-action-sub">Visualizza la carta completa e salvala come immagine PNG</span>
+        </button>
+        <button class="big-action-btn green-featured" onclick="copyWhatsAppSummary()">
+          <span class="big-action-icon">💬</span>
+          <span class="big-action-label">Invia su WhatsApp</span>
+          <span class="big-action-sub">Copia menu, presenti e allergie</span>
+        </button>
+        <button class="big-action-btn" onclick="openPlaceCards()">
+          <span class="big-action-icon">🏷️</span>
+          <span class="big-action-label">Segnaposto A4</span>
+          <span class="big-action-sub">Bigliettini pieghevoli da stampare</span>
+        </button>
+      </div>
+
+      <div id="balance-alerts-container"></div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">
+          <span>🛒 Lista della Spesa (Da comprare)</span>
+          <span style="font-size: 0.72rem; color: var(--ink-muted); font-weight: 500;">Tocca per spuntare</span>
+        </h3>
+        <div id="shopping-list-container"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">🥗 Allergie & Esigenze a Tavola</h3>
+        <div id="dietary-summary-container"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3 class="panel-title">📲 Salva su Telefono</h3>
+        <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0; line-height: 1.55;">
+          <strong>iPhone (Safari):</strong> tocca <em>Condividi</em> → <em>Aggiungi alla schermata Home</em>.<br/>
+          <strong>Android (Chrome):</strong> tocca i <em>3 puntini</em> in alto → <em>Aggiungi a schermata Home</em>.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAB -->
+    <button class="fab-btn" id="main-fab" onclick="openItemModal()">
+      <span>＋</span> Aggiungi Piatto
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-tab active" id="nav-menu" onclick="switchTab('menu')">
+        <span class="nav-icon">🍽️</span>
+        <span>Portate</span>
+      </button>
+      <button class="nav-tab" id="nav-guests" onclick="switchTab('guests')">
+        <span class="nav-icon">🪑</span>
+        <span id="nav-guests-label">Tavolata</span>
+      </button>
+      <button class="nav-tab" id="nav-summary" onclick="switchTab('summary')">
+        <span class="nav-icon">📋</span>
+        <span>Riepilogo</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 0: CHI SEI TU? -->
+  <div class="modal-backdrop" id="whoami-modal" onclick="closeModalOnBackdrop(event, 'whoami-modal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">👤 Chi sei tu?</h3>
+        <button class="close-sheet-btn" onclick="closeModal('whoami-modal')">✕</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 14px;">
+        Seleziona il tuo nome: l'app lo ricorderà su questo telefono per pre-compilare i tuoi piatti e mostrarti i tuoi impegni.
+      </p>
+      <div class="whoami-grid" id="whoami-grid"></div>
+      <button type="button" class="btn-danger" style="background: var(--bg-subtle); color: var(--ink-muted); border-color: var(--border);" onclick="selectWhoAmI(null)">
+        Nessuno / Usa senza profilo
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: AGGIUNGI / MODIFICA PIATTO -->
+  <div class="modal-backdrop" id="item-modal" onclick="closeModalOnBackdrop(event, 'item-modal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="item-modal-title">Nuova Portata</h3>
+        <button class="close-sheet-btn" onclick="closeModal('item-modal')">✕</button>
+      </div>
+
+      <form onsubmit="saveMenuItem(event)">
+        <input type="hidden" id="item-id" />
+
+        <div class="form-group">
+          <label class="form-label">Categoria</label>
+          <select class="form-control" id="item-category" required></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Nome Piatto, Bevanda o Prodotto *</label>
+          <input type="text" class="form-control" id="item-name" placeholder="Es. Lasagne, Prosecco, Pane, Ghiaccio..." required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Come ci organizziamo?</label>
+          <div class="radio-cards" id="item-type-cards">
+            <div class="radio-card selected" data-type="cook" onclick="selectItemType('cook')">
+              <span>👨‍🍳 Lo preparo io</span>
+              <small>Già coperto</small>
+            </div>
+            <div class="radio-card" data-type="buy" onclick="selectItemType('buy')">
+              <span>🛍️ Lo compro io</span>
+              <small>Già preso/assegnato</small>
+            </div>
+            <div class="radio-card" data-type="tobuy" onclick="selectItemType('tobuy')">
+              <span>🛒 Da comprare</span>
+              <small>Va in lista spesa</small>
+            </div>
+            <div class="radio-card" data-type="wish" onclick="selectItemType('wish')">
+              <span>✨ Vorrei mangiarlo</span>
+              <small>Desiderio aperto</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" id="item-person-label">Chi se ne occupa?</label>
+          <select class="form-control" id="item-person"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Note o Quantità (opzionale)</label>
+          <input type="text" class="form-control" id="item-note" placeholder="Es. 2 teglie, senza lattosio, 3 bottiglie..." />
+        </div>
+
+        <button type="submit" class="btn-primary">Salva nel Menu</button>
+        <button type="button" class="btn-danger" id="delete-item-btn" style="display: none;" onclick="deleteMenuItem()">
+          Elimina Voce
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 1B: PRENDI IN CARICO (ME NE OCCUPO IO) -->
+  <div class="modal-backdrop" id="claim-modal" onclick="closeModalOnBackdrop(event, 'claim-modal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">🙋‍♂️ Me ne occupo io!</h3>
+        <button class="close-sheet-btn" onclick="closeModal('claim-modal')">✕</button>
+      </div>
+
+      <form onsubmit="confirmClaimItem(event)">
+        <input type="hidden" id="claim-item-id" />
+
+        <div id="claim-item-preview" style="background: var(--bg-subtle); border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 0.92rem;"></div>
+
+        <div class="form-group">
+          <label class="form-label">Chi sei? (Seleziona il tuo nome)</label>
+          <select class="form-control" id="claim-person-select" required></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Come lo porti?</label>
+          <div class="radio-cards" id="claim-type-cards">
+            <div class="radio-card selected" data-ctype="cook" onclick="selectClaimType('cook')">
+              <span>👨‍🍳 Lo preparo io</span>
+              <small>Lo cucino a casa</small>
+            </div>
+            <div class="radio-card" data-ctype="buy" onclick="selectClaimType('buy')">
+              <span>🛍️ Lo compro io</span>
+              <small>Lo prendo già pronto</small>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="background: #1B4332;">Conferma, lo porto io!</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: SCHEDA INVITATO / POSTO -->
+  <div class="modal-backdrop" id="guest-modal" onclick="closeModalOnBackdrop(event, 'guest-modal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Scheda Posto a Tavola</h3>
+        <button class="close-sheet-btn" onclick="closeModal('guest-modal')">✕</button>
+      </div>
+
+      <form onsubmit="saveGuestDetails(event)">
+        <input type="hidden" id="guest-id" />
+
+        <label class="empty-seat-toggle">
+          <span>🪑 Segna come sedia vuota / posto libero</span>
+          <input type="checkbox" id="guest-is-empty" onchange="toggleEmptySeatFields(this.checked)" style="width: 20px; height: 20px;" />
+        </label>
+
+        <div class="form-group">
+          <label class="form-label">Nome (o etichetta posto)</label>
+          <input type="text" class="form-control" id="guest-name" required />
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group" id="guest-status-group">
+            <label class="form-label">Presenza</label>
+            <select class="form-control" id="guest-status">
+              <option value="yes">✅ C'è</option>
+              <option value="maybe">🤔 Forse</option>
+              <option value="no">❌ Non c'è</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Posto a Tavola</label>
+            <select class="form-control" id="guest-seat"></select>
+          </div>
+        </div>
+
+        <div class="form-group" id="guest-diet-group">
+          <label class="form-label">Allergie, Intolleranze o Note</label>
+          <div class="diet-chips" id="guest-diet-chips"></div>
+        </div>
+
+        <div class="form-group" id="guest-dishes-group">
+          <label class="form-label">Portate assegnate a questa persona</label>
+          <div id="guest-assigned-dishes" style="font-size: 0.84rem; color: var(--ink-muted); background: var(--bg-cream); padding: 10px; border-radius: 10px; border: 1px solid var(--border);"></div>
+        </div>
+
+        <button type="submit" class="btn-primary">Salva Modifiche</button>
+        <button type="button" class="btn-danger" id="remove-guest-btn" onclick="removeGuestSlot()">
+          Rimuovi questo posto
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: MODIFICA TITOLO, ORARIO E INDIRIZZO -->
+  <div class="modal-backdrop" id="event-modal" onclick="closeModalOnBackdrop(event, 'event-modal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">Dettagli Evento & Luogo</h3>
+        <button class="close-sheet-btn" onclick="closeModal('event-modal')">✕</button>
+      </div>
+      <form onsubmit="saveEventMeta(event)">
+        <div class="form-group">
+          <label class="form-label">Titolo dell'evento</label>
+          <input type="text" class="form-control" id="input-event-title" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Orario di ritrovo</label>
+          <input type="text" class="form-control" id="input-event-time" placeholder="Es. Dalle 19:30" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Indirizzo (collegato a Google Maps)</label>
+          <input type="text" class="form-control" id="input-event-address" placeholder="Es. Via Demonte, Milano" />
+        </div>
+        <button type="submit" class="btn-primary">Aggiorna Dettagli</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OVERLAY 4: CARTA DEL MENU ELEGANTE -->
+  <div class="presentation-overlay" id="presentation-overlay">
+    <div class="pres-top-bar">
+      <button class="close-pres-btn" onclick="closePresentationMode()">← Chiudi</button>
+      <button class="save-menu-photo-btn" onclick="exportMenuImage()">📸 Salva Foto Menu</button>
+    </div>
+    <div class="menu-parchment" id="presentation-content"></div>
+  </div>
+
+  <!-- OVERLAY 5: SEGNAPOSTO -->
+  <div class="placecards-overlay" id="placecards-overlay">
+    <div class="no-print" style="max-width: 760px; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <button class="tool-chip" onclick="closePlaceCards()">← Chiudi</button>
+      <div style="font-size: 0.82rem; color: var(--ink-muted);">
+        Stampa su foglio A4, ritaglia e piega lungo la linea tratteggiata.
+      </div>
+      <button class="tool-chip primary-chip" onclick="window.print()">🖨️ Stampa / Salva PDF</button>
+    </div>
+    <div class="placecards-grid" id="placecards-grid"></div>
+  </div>
+
+  <script>
+    /* ==========================================================
+       0. CARILLON NATALIZIO POLIFONICO (WEB AUDIO API)
+       ========================================================== */
+    const CHRISTMAS_SONGS = {
+      silentNight: {
+        tempo: 420,
+        notes: [
+          ['G4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 3],
+          ['G4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 3],
+          ['D5', 2], ['D5', 1], ['B4', 3],
+          ['C5', 2], ['C5', 1], ['G4', 3],
+          ['A4', 2], ['A4', 1], ['C5', 1.5], ['B4', 0.5], ['A4', 1],
+          ['G4', 1.5], ['A4', 0.5], ['G4', 1], ['E4', 3],
+          ['D5', 2], ['D5', 1], ['F5', 1.5], ['D5', 0.5], ['B4', 1],
+          ['C5', 3], ['E5', 3],
+          ['C5', 1.5], ['G4', 0.5], ['E4', 1], ['G4', 1.5], ['F4', 0.5], ['D4', 1], ['C4', 4]
+        ]
+      },
+      jingleBells: {
+        tempo: 260,
+        notes: [
+          ['E4', 1], ['E4', 1], ['E4', 2],
+          ['E4', 1], ['E4', 1], ['E4', 2],
+          ['E4', 1], ['G4', 1], ['C4', 1.5], ['D4', 0.5], ['E4', 4],
+          ['F4', 1], ['F4', 1], ['F4', 1.5], ['F4', 0.5],
+          ['F4', 1], ['E4', 1], ['E4', 1], ['E4', 0.5], ['E4', 0.5],
+          ['E4', 1], ['D4', 1], ['D4', 1], ['E4', 1], ['D4', 2], ['G4', 2],
+          ['E4', 1], ['E4', 1], ['E4', 2],
+          ['E4', 1], ['E4', 1], ['E4', 2],
+          ['E4', 1], ['G4', 1], ['C4', 1.5], ['D4', 0.5], ['E4', 4],
+          ['F4', 1], ['F4', 1], ['F4', 1.5], ['F4', 0.5],
+          ['F4', 1], ['E4', 1], ['E4', 1], ['E4', 0.5], ['E4', 0.5],
+          ['G4', 1], ['G4', 1], ['F4', 1], ['D4', 1], ['C4', 4]
+        ]
+      },
+      tuScendi: {
+        tempo: 360,
+        notes: [
+          ['G4', 1], ['C5', 1], ['B4', 1], ['A4', 1], ['G4', 2],
+          ['A4', 1], ['B4', 1], ['C5', 1], ['D5', 1], ['C5', 2],
+          ['E5', 1], ['D5', 1], ['C5', 1], ['B4', 1], ['A4', 1], ['G4', 1],
+          ['A4', 1], ['B4', 1], ['C5', 3],
+          ['G4', 1], ['A4', 1], ['G4', 1], ['F4', 1], ['E4', 2],
+          ['F4', 1], ['G4', 1], ['A4', 1], ['G4', 1], ['F4', 1], ['E4', 1],
+          ['D4', 1], ['E4', 1], ['F4', 1], ['G4', 1], ['E4', 2],
+          ['G4', 1], ['F4', 1], ['E4', 1], ['D4', 1], ['C4', 4]
+        ]
+      },
+      weWish: {
+        tempo: 300,
+        notes: [
+          ['G4', 1],
+          ['C5', 1], ['C5', 0.5], ['D5', 0.5], ['C5', 0.5], ['B4', 0.5],
+          ['A4', 1], ['A4', 1], ['A4', 1],
+          ['D5', 1], ['D5', 0.5], ['E5', 0.5], ['D5', 0.5], ['C5', 0.5],
+          ['B4', 1], ['G4', 1], ['G4', 1],
+          ['E5', 1], ['E5', 0.5], ['F5', 0.5], ['E5', 0.5], ['D5', 0.5],
+          ['C5', 1], ['A4', 1], ['G4', 0.5], ['G4', 0.5],
+          ['A4', 1], ['D5', 1], ['B4', 1], ['C5', 3]
+        ]
+      }
+    };
+
+    const NOTE_FREQS = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+    };
+
+    let audioCtx = null;
+    let musicPlaying = false;
+    let currentSongKey = 'silentNight';
+    let noteIndex = 0;
+    let musicTimer = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playMusicBoxNote(freq, durationSec) {
+      if (!audioCtx || !musicPlaying) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const subGain = audioCtx.createGain();
+      subGain.gain.setValueAtTime(0.16, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + Math.max(0.35, durationSec * 1.35));
+
+      osc1.connect(gain);
+      osc2.connect(subGain);
+      subGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + Math.max(0.4, durationSec * 1.4));
+      osc2.stop(now + Math.max(0.4, durationSec * 1.4));
+    }
+
+    function playCelebrationChime() {
+      if (!musicPlaying) return;
+      ensureAudioContext();
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((f, idx) => {
+        setTimeout(() => playMusicBoxNote(f, 0.35), idx * 90);
+      });
+    }
+
+    function scheduleNextMusicNote() {
+      if (!musicPlaying) return;
+      const song = CHRISTMAS_SONGS[currentSongKey] || CHRISTMAS_SONGS.silentNight;
+      const [noteName, beats] = song.notes[noteIndex % song.notes.length];
+      const stepMs = song.tempo * beats;
+
+      if (NOTE_FREQS[noteName]) {
+        playMusicBoxNote(NOTE_FREQS[noteName], stepMs / 1000);
+      }
+
+      noteIndex++;
+      musicTimer = setTimeout(scheduleNextMusicNote, stepMs);
+    }
+
+    function toggleChristmasMusic() {
+      ensureAudioContext();
+      if (musicPlaying) {
+        stopChristmasMusic();
+      } else {
+        musicPlaying = true;
+        noteIndex = 0;
+        document.getElementById('btn-music-toggle').classList.add('music-playing');
+        document.getElementById('music-bar').classList.add('open');
+        scheduleNextMusicNote();
+        showToast('🎵 Carillon natalizio avviato');
+      }
+    }
+
+    function stopChristmasMusic() {
+      musicPlaying = false;
+      clearTimeout(musicTimer);
+      document.getElementById('btn-music-toggle').classList.remove('music-playing');
+      document.getElementById('music-bar').classList.remove('open');
+    }
+
+    function changeChristmasSong(key) {
+      currentSongKey = key;
+      noteIndex = 0;
+      clearTimeout(musicTimer);
+      if (musicPlaying) {
+        scheduleNextMusicNote();
+      }
+    }
+
+    /* ==========================================================
+       1. ENDPOINT REST DIRETTO FIREBASE (natale-tavolata-2026)
+       ========================================================== */
+    const FIREBASE_DB_URL = 'https://natale-tavolata-2026-default-rtdb.europe-west1.firebasedatabase.app/natale_tavolata_2026_live.json';
+    const STORAGE_KEY = 'natale_tavolata_clean_2026_v6';
+    const THEME_KEY = 'natale_tavolata_dark_mode';
+    const WHOAMI_KEY = 'natale_tavolata_whoami_id';
+
+    const CATEGORIES = [
+      { id: 'antipasti', label: 'Antipasti', icon: '🧀' },
+      { id: 'primi', label: 'Primi', icon: '🍝' },
+      { id: 'secondi', label: 'Secondi', icon: '🥩' },
+      { id: 'contorni', label: 'Contorni', icon: '🥗' },
+      { id: 'beveraggio', label: 'Beveraggio', icon: '🥂' },
+      { id: 'dolce', label: 'Dolce', icon: '🍰' },
+      { id: 'altro', label: 'Altro', icon: '🎁' }
+    ];
+
+    const DIET_OPTIONS = [
+      { id: 'gf', label: '🌾 Senza Glutine', short: '🌾' },
+      { id: 'veg', label: '🥬 Vegetariano', short: '🥬' },
+      { id: 'vegan', label: '🌱 Vegano', short: '🌱' },
+      { id: 'lactose', label: '🥛 No Lattosio', short: '🥛' },
+      { id: 'kid', label: '🧸 Bambino', short: '🧸' },
+      { id: 'sober', label: '🧃 Astemio', short: '🧃' }
+    ];
+
+    const DEFAULT_STATE = {
+      updatedAt: 0,
+      eventTitle: 'Cena della Vigilia',
+      eventTime: 'Dalle 19:30',
+      eventAddress: 'Via Demonte, Milano',
+      guests: [
+        { id: 'g1', name: 'Nonna Maria', status: 'yes', seat: 1, diets: [], isEmpty: false },
+        { id: 'g2', name: 'Marco', status: 'yes', seat: 2, diets: [], isEmpty: false },
+        { id: 'g3', name: 'Elena', status: 'yes', seat: 3, diets: ['veg'], isEmpty: false },
+        { id: 'g4', name: 'Luca', status: 'yes', seat: 4, diets: [], isEmpty: false },
+        { id: 'g5', name: 'Giulia', status: 'yes', seat: 5, diets: ['gf'], isEmpty: false },
+        { id: 'g6', name: 'Zio Paolo', status: 'yes', seat: 6, diets: [], isEmpty: false },
+        { id: 'g7', name: 'Nonno Gianni', status: 'yes', seat: 7, diets: [], isEmpty: false },
+        { id: 'g8', name: 'Zia Anna', status: 'yes', seat: 8, diets: [], isEmpty: false },
+        { id: 'g9', name: 'Davide', status: 'maybe', seat: 9, diets: [], isEmpty: false },
+        { id: 'g10', name: 'Sofia', status: 'maybe', seat: 10, diets: ['lactose'], isEmpty: false },
+        { id: 'g11', name: 'Matteo', status: 'no', seat: 11, diets: [], isEmpty: false },
+        { id: 'g12', name: 'Leo', status: 'yes', seat: 12, diets: ['kid', 'sober'], isEmpty: false }
+      ],
+      items: [
+        { id: 'i1', category: 'antipasti', name: 'Tagliere di salumi, formaggi e miele', type: 'buy', personId: 'g4', note: 'Con gnocco fritto', likes: 3, liked: false, bought: false },
+        { id: 'i2', category: 'antipasti', name: 'Insalata russa della tradizione', type: 'cook', personId: 'g1', note: '', likes: 5, liked: true, bought: false },
+        { id: 'i3', category: 'primi', name: 'Tortellini in brodo di cappone', type: 'cook', personId: 'g1', note: 'Fatti a mano', likes: 6, liked: true, bought: false },
+        { id: 'i4', category: 'primi', name: 'Lasagne ai funghi porcini e taleggio', type: 'cook', personId: 'g3', note: 'Opzione vegetariana', likes: 4, liked: false, bought: false },
+        { id: 'i5', category: 'secondi', name: 'Arrosto di vitello alle erbe', type: 'cook', personId: 'g8', note: 'Con salsa all’arancia', likes: 3, liked: false, bought: false },
+        { id: 'i6', category: 'contorni', name: 'Patate al forno al rosmarino', type: 'cook', personId: 'g2', note: '2 teglie grandi', likes: 4, liked: false, bought: false },
+        { id: 'i7', category: 'beveraggio', name: 'Prosecco Valdobbiadene & Franciacorta', type: 'buy', personId: 'g6', note: '4 bottiglie in fresco', likes: 5, liked: false, bought: false },
+        { id: 'i8', category: 'dolce', name: 'Panettone artigianale con crema al mascarpone', type: 'buy', personId: 'g5', note: '', likes: 6, liked: true, bought: false },
+        { id: 'i9', category: 'dolce', name: 'Torrone morbido alle mandorle', type: 'wish', personId: 'g12', note: 'Chi lo porta?', likes: 2, liked: false, bought: false },
+        { id: 'i10', category: 'altro', name: 'Pane casereccio, grissini e ghiaccio', type: 'tobuy', personId: 'g2', note: 'Da prendere il 24 mattina', likes: 1, liked: false, bought: false }
+      ]
+    };
+
+    let state = loadState();
+    let myGuestId = localStorage.getItem(WHOAMI_KEY) || null;
+    let isSaving = false;
+    let activeTab = 'menu';
+    let selectedCategory = 'all';
+    let searchQuery = '';
+    let guestSubView = 'table';
+    let swapMode = false;
+    let firstSwapGuestId = null;
+    let currentItemType = 'cook';
+    let currentClaimType = 'cook';
+    let lastDeletedSnapshot = null;
+    let undoTimer = null;
+
+    function normalizeState(raw) {
+      if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const guests = Array.isArray(raw.guests) ? raw.guests : Object.values(raw.guests || {});
+      const items = Array.isArray(raw.items) ? raw.items : Object.values(raw.items || {});
+      return {
+        updatedAt: raw.updatedAt || Date.now(),
+        eventTitle: raw.eventTitle || 'Cena della Vigilia',
+        eventTime: raw.eventTime || 'Dalle 19:30',
+        eventAddress: raw.eventAddress || 'Via Demonte, Milano',
+        guests: guests.length > 0 ? guests.map(g => ({ ...g, isEmpty: Boolean(g.isEmpty) })) : JSON.parse(JSON.stringify(DEFAULT_STATE.guests)),
+        items: items
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function setSyncStatus(type, text) {
+      const badge = document.getElementById('sync-status-badge');
+      badge.textContent = text;
+      badge.className = 'sync-badge' + (type ? ' ' + type : '');
+    }
+
+    async function pushToCloud(payload) {
+      isSaving = true;
+      setSyncStatus('', 'Salvataggio...');
+      try {
+        const res = await fetch(FIREBASE_DB_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        setSyncStatus('live', '● Live');
+      } catch (err) {
+        setSyncStatus('err', 'Errore ' + (err.message || 'Rete'));
+        showToast('⚠️ Errore sincronizzazione: ' + (err.message || 'controlla rete'));
+      } finally {
+        isSaving = false;
+      }
+    }
+
+    async function pullFromCloud(notify = false) {
+      if (isSaving) return;
+      try {
+        const res = await fetch(FIREBASE_DB_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const cloudData = await res.json();
+        if (cloudData && typeof cloudData === 'object') {
+          const normalized = normalizeState(cloudData);
+          if (!state.updatedAt || normalized.updatedAt >= state.updatedAt) {
+            state = normalized;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            renderAll();
+          }
+          setSyncStatus('live', '● Live');
+          if (notify) showToast('✅ Sincronizzato!');
+        } else {
+          state.updatedAt = Date.now();
+          await pushToCloud(state);
+        }
+      } catch (err) {
+        setSyncStatus('err', 'Errore ' + (err.message || 'Rete'));
+      }
+    }
+
+    function forceCloudPull(notify) {
+      pullFromCloud(notify);
+    }
+
+    function saveState() {
+      state.updatedAt = Date.now();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderAll();
+      pushToCloud(state);
+    }
+
+    /* ==========================================================
+       UNDO (ANNULLA ELIMINAZIONE)
+       ========================================================== */
+    function registerUndo(label, snapshotState) {
+      lastDeletedSnapshot = JSON.parse(JSON.stringify(snapshotState));
+      const banner = document.getElementById('undo-banner');
+      document.getElementById('undo-banner-text').textContent = label;
+      banner.classList.add('show');
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => {
+        banner.classList.remove('show');
+        lastDeletedSnapshot = null;
+      }, 5500);
+    }
+
+    function undoLastDelete() {
+      if (!lastDeletedSnapshot) return;
+      state = normalizeState(lastDeletedSnapshot);
+      lastDeletedSnapshot = null;
+      clearTimeout(undoTimer);
+      document.getElementById('undo-banner').classList.remove('show');
+      saveState();
+      showToast('↩ Ripristinato!');
+    }
+
+    /* ==========================================================
+       IDENTITÀ PERSONALE ("CHI SEI TU?")
+       ========================================================== */
+    function getMyGuest() {
+      if (!myGuestId) return null;
+      const g = state.guests.find(x => x.id === myGuestId && !x.isEmpty);
+      if (!g) {
+        myGuestId = null;
+        localStorage.removeItem(WHOAMI_KEY);
+        return null;
+      }
+      return g;
+    }
+
+    function openWhoAmIModal() {
+      const grid = document.getElementById('whoami-grid');
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      grid.innerHTML = realGuests.map(g => `
+        <button type="button" class="whoami-choice-btn ${myGuestId === g.id ? 'selected' : ''}" onclick="selectWhoAmI('${g.id}')">
+          <span>${myGuestId === g.id ? '⭐' : '👤'}</span>
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(g.name)}</span>
+        </button>
+      `).join('');
+      document.getElementById('whoami-modal').classList.add('open');
+    }
+
+    function selectWhoAmI(guestId) {
+      myGuestId = guestId;
+      if (guestId) {
+        localStorage.setItem(WHOAMI_KEY, guestId);
+        const g = getGuestById(guestId);
+        showToast(`👋 Ciao ${g ? g.name : ''}! Profilo impostato`);
+      } else {
+        localStorage.removeItem(WHOAMI_KEY);
+        showToast('Profilo personale rimosso');
+      }
+      closeModal('whoami-modal');
+      renderAll();
+    }
+
+    function getGuestById(id) {
+      return state.guests.find(g => g.id === id) || null;
+    }
+
+    function getInitials(name) {
+      if (!name) return '?';
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function triggerConfetti() {
+      playCelebrationChime();
+      const colors = ['#8B1E24', '#D4AF37', '#1B4332', '#F59E0B', '#FFFFFF'];
+      for (let i = 0; i < 42; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        el.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3300);
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function initThemeAndSnow() {
+      if (localStorage.getItem(THEME_KEY) === '1') {
+        document.body.classList.add('dark-mode');
+        document.getElementById('btn-theme-toggle').textContent = '☀️';
+        document.getElementById('btn-theme-toggle').classList.add('active');
+      }
+
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = canvas.width = window.innerWidth;
+      let H = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 38 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 1.5 + Math.random() * 2.8,
+        d: 0.4 + Math.random() * 0.9,
+        w: Math.random() * Math.PI * 2
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, W, H);
+        const isDark = document.body.classList.contains('dark-mode');
+        ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(197, 160, 89, 0.45)';
+        ctx.beginPath();
+        flakes.forEach(f => {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.d;
+          f.w += 0.015;
+          f.x += Math.sin(f.w) * 0.45;
+          if (f.y > H) { f.y = -6; f.x = Math.random() * W; }
+        });
+        ctx.fill();
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    }
+
+    function toggleSnow() {
+      const c = document.getElementById('snow-canvas');
+      const btn = document.getElementById('btn-snow-toggle');
+      c.classList.toggle('hidden');
+      btn.classList.toggle('active', !c.classList.contains('hidden'));
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      localStorage.setItem(THEME_KEY, isDark ? '1' : '0');
+      const btn = document.getElementById('btn-theme-toggle');
+      btn.textContent = isDark ? '☀️' : '🌙';
+      btn.classList.toggle('active', isDark);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      let target = new Date(now.getFullYear(), 11, 24, 19, 30, 0);
+      if (now > new Date(now.getFullYear(), 11, 25, 23, 59, 59)) {
+        target = new Date(now.getFullYear() + 1, 11, 24, 19, 30, 0);
+      }
+      const diff = target - now;
+      const el = document.getElementById('countdown-pill');
+      if (diff <= 0) {
+        el.textContent = '🥂 È la Vigilia! Buon appetito!';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      el.textContent = days > 0 ? `⏳ -${days}g ${hours}h` : `⏳ -${hours}h ${mins}m`;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+      const navEl = document.getElementById('nav-' + tab);
+      if (navEl) navEl.classList.add('active');
+
+      const fab = document.getElementById('main-fab');
+      if (tab === 'menu') {
+        fab.style.display = 'flex';
+        fab.innerHTML = '<span>＋</span> Aggiungi Piatto';
+        fab.onclick = () => openItemModal();
+      } else if (tab === 'guests') {
+        fab.style.display = 'flex';
+        fab.innerHTML = '<span>＋</span> Posto Tavola';
+        fab.onclick = () => addGuestSlot(false);
+      } else {
+        fab.style.display = 'none';
+      }
+    }
+
+    function getMapsUrl(address) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address || 'Via Demonte, Milano');
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderMenuView();
+      renderGuestsView();
+      renderSummaryView();
+    }
+
+    function renderHeader() {
+      document.getElementById('header-event-title').textContent = state.eventTitle;
+      const timeStr = state.eventTime ? `24 Dic • ${state.eventTime}` : '24 Dicembre';
+      document.getElementById('header-event-subtitle').textContent = timeStr;
+
+      const addr = state.eventAddress || 'Via Demonte, Milano';
+      document.getElementById('header-address-label').textContent = addr;
+      document.getElementById('header-maps-link').href = getMapsUrl(addr);
+
+      const me = getMyGuest();
+      const whoBtn = document.getElementById('btn-whoami');
+      if (me) {
+        whoBtn.textContent = `👤 ${me.name}`;
+        whoBtn.classList.remove('unset');
+      } else {
+        whoBtn.textContent = '👤 Chi sei?';
+        whoBtn.classList.add('unset');
+      }
+
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      const yesCount = realGuests.filter(g => g.status === 'yes').length;
+      document.getElementById('nav-guests-label').textContent = `Tavola (${yesCount}/${realGuests.length})`;
+      document.getElementById('total-guests-label').textContent = realGuests.length;
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('clear-search-btn').style.display = searchQuery ? 'flex' : 'none';
+      renderMenuView();
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('menu-search');
+      inp.value = '';
+      handleSearch('');
+    }
+
+    function selectCategoryFilter(catId) {
+      selectedCategory = catId;
+      renderMenuView();
+    }
+
+    function isItemCovered(item) {
+      return item.type === 'cook' || item.type === 'buy';
+    }
+
+    function renderMenuView() {
+      const pillsEl = document.getElementById('category-pills');
+      const totalItems = state.items.length;
+      let pillsHtml = `
+        <button class="cat-pill ${selectedCategory === 'all' ? 'active' : ''}" onclick="selectCategoryFilter('all')">
+          ✨ Tutte <span class="cat-count">${totalItems}</span>
+        </button>
+      `;
+
+      CATEGORIES.forEach(cat => {
+        const count = state.items.filter(i => i.category === cat.id).length;
+        pillsHtml += `
+          <button class="cat-pill ${selectedCategory === cat.id ? 'active' : ''}" onclick="selectCategoryFilter('${cat.id}')">
+            ${cat.icon} ${cat.label} <span class="cat-count">${count}</span>
+          </button>
+        `;
+      });
+      pillsEl.innerHTML = pillsHtml;
+
+      const container = document.getElementById('menu-list-container');
+      const catsToShow = selectedCategory === 'all'
+        ? CATEGORIES
+        : CATEGORIES.filter(c => c.id === selectedCategory);
+
+      let html = '';
+      let totalRendered = 0;
+
+      catsToShow.forEach(cat => {
+        const filteredItems = state.items.filter(item => {
+          if (item.category !== cat.id) return false;
+          if (!searchQuery) return true;
+          const person = getGuestById(item.personId);
+          const pName = person ? person.name.toLowerCase() : '';
+          return (
+            item.name.toLowerCase().includes(searchQuery) ||
+            (item.note && item.note.toLowerCase().includes(searchQuery)) ||
+            pName.includes(searchQuery)
+          );
+        });
+
+        if (searchQuery && filteredItems.length === 0) return;
+        totalRendered += filteredItems.length;
+
+        html += `
+          <div class="category-group">
+            <div class="category-header">
+              <h2 class="category-title">${cat.icon} ${cat.label}</h2>
+              <button class="add-inline-btn" onclick="openItemModal(null, '${cat.id}')">+ Aggiungi</button>
+            </div>
+        `;
+
+        if (filteredItems.length === 0) {
+          html += `
+            <div style="background: var(--bg-card); border: 1px dashed var(--border); border-radius: 12px; padding: 14px; text-align: center; font-size: 0.84rem; color: var(--ink-faint);">
+              Nessuna voce inserita in ${cat.label.toLowerCase()}.
+            </div>
+          `;
+        } else {
+          filteredItems.forEach(item => {
+            const person = getGuestById(item.personId);
+            const personName = person ? person.name : 'Qualcuno';
+            const isMine = myGuestId && item.personId === myGuestId;
+
+            let badgeHtml = '';
+            let personTagHtml = '';
+            let extraActionBox = '';
+            let cardExtraClass = '';
+
+            if (item.type === 'cook') {
+              badgeHtml = `<span class="type-badge type-cook">👨‍🍳 Prepara</span>`;
+              personTagHtml = `<span class="person-tag ${isMine ? 'is-me' : ''}">${isMine ? '⭐ Tu (' + escapeHtml(personName) + ')' : '👤 ' + escapeHtml(personName)}</span>`;
+            } else if (item.type === 'buy') {
+              badgeHtml = `<span class="type-badge type-buy">🛍️ Compra (già preso)</span>`;
+              personTagHtml = `<span class="person-tag ${isMine ? 'is-me' : ''}">${isMine ? '⭐ Tu (' + escapeHtml(personName) + ')' : '👤 ' + escapeHtml(personName)}</span>`;
+            } else if (item.type === 'tobuy') {
+              cardExtraClass = 'card-tobuy';
+              badgeHtml = `<span class="type-badge type-tobuy">🛒 Da comprare</span>`;
+              personTagHtml = `<span class="person-tag">Segnalato da ${escapeHtml(personName)}</span>`;
+              extraActionBox = `
+                <div class="claim-box">
+                  <span class="claim-hint">In lista spesa (nessuno lo compra ancora)</span>
+                  <button class="claim-btn buy-claim" onclick="openClaimModal('${item.id}', 'buy')">🛍️ Lo compro io</button>
+                </div>
+              `;
+            } else {
+              cardExtraClass = 'card-wish';
+              badgeHtml = `<span class="type-badge type-wish">✨ Desiderio di ${escapeHtml(personName)}</span>`;
+              extraActionBox = `
+                <div class="claim-box">
+                  <span class="claim-hint">Nessuno si è ancora offerto</span>
+                  <button class="claim-btn" onclick="openClaimModal('${item.id}', 'cook')">🙋‍♂️ Lo porto / compro io</button>
+                </div>
+              `;
+            }
+
+            html += `
+              <div class="menu-card ${cardExtraClass}">
+                <div class="item-body">
+                  <div class="item-name" onclick="openItemModal('${item.id}')" style="cursor:pointer;">${escapeHtml(item.name)}</div>
+                  ${item.note ? `<div class="item-note">${escapeHtml(item.note)}</div>` : ''}
+                  <div class="item-meta">
+                    ${badgeHtml}
+                    ${personTagHtml}
+                  </div>
+                  ${extraActionBox}
+                </div>
+                <div class="item-actions">
+                  <button class="like-btn ${item.liked ? 'liked' : ''}" onclick="toggleItemLike('${item.id}')">
+                    ${item.liked ? '❤️' : '🤍'} ${item.likes || 0}
+                  </button>
+                  <button class="edit-mini-btn" onclick="openItemModal('${item.id}')" title="Modifica">✎</button>
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        html += `</div>`;
+      });
+
+      if (totalRendered === 0 && searchQuery) {
+        html = `
+          <div style="text-align: center; padding: 36px 16px; color: var(--ink-muted);">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🍽️</div>
+            Nessun piatto trovato per "${escapeHtml(searchQuery)}".
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function toggleItemLike(id) {
+      const item = state.items.find(i => i.id === id);
+      if (item) {
+        item.liked = !item.liked;
+        item.likes = Math.max(0, (item.likes || 0) + (item.liked ? 1 : -1));
+        saveState();
+      }
+    }
+
+    /* ==========================================================
+       MODALE DEDICATO "ME NE OCCUPO IO"
+       ========================================================== */
+    function openClaimModal(itemId, defaultType = 'cook') {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const requester = getGuestById(item.personId);
+      const reqName = requester ? requester.name : 'un commensale';
+
+      document.getElementById('claim-item-id').value = item.id;
+      document.getElementById('claim-item-preview').innerHTML = `
+        <div style="font-weight: 700; color: var(--ink); font-size: 1rem;">${escapeHtml(item.name)}</div>
+        <div style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px;">
+          ${item.type === 'wish' ? `Desiderato da <strong>${escapeHtml(reqName)}</strong>` : `Segnalato da comprare da <strong>${escapeHtml(reqName)}</strong>`}
+        </div>
+      `;
+
+      const sel = document.getElementById('claim-person-select');
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      sel.innerHTML = realGuests.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+      if (myGuestId && realGuests.some(g => g.id === myGuestId)) {
+        sel.value = myGuestId;
+      }
+
+      selectClaimType(defaultType);
+      document.getElementById('claim-modal').classList.add('open');
+    }
+
+    function selectClaimType(ctype) {
+      currentClaimType = ctype;
+      document.querySelectorAll('#claim-type-cards .radio-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.ctype === ctype);
+      });
+    }
+
+    function confirmClaimItem(e) {
+      e.preventDefault();
+      const itemId = document.getElementById('claim-item-id').value;
+      const personId = document.getElementById('claim-person-select').value;
+      const item = state.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      const person = getGuestById(personId);
+      item.type = currentClaimType;
+      item.personId = personId;
+      item.bought = false;
+
+      closeModal('claim-modal');
+      saveState();
+      triggerConfetti();
+      showToast(`🎉 Grande ${person ? person.name : ''}! Ora è assegnato a te!`);
+    }
+
+    function setGuestSubView(mode) {
+      guestSubView = mode;
+      document.getElementById('btn-sub-table').classList.toggle('active', mode === 'table');
+      document.getElementById('btn-sub-list').classList.toggle('active', mode === 'list');
+      document.getElementById('guests-table-subview').style.display = mode === 'table' ? 'block' : 'none';
+      document.getElementById('guests-list-subview').style.display = mode === 'list' ? 'block' : 'none';
+    }
+
+    function toggleSwapMode() {
+      swapMode = !swapMode;
+      firstSwapGuestId = null;
+      document.getElementById('btn-swap-mode').classList.toggle('active-swap', swapMode);
+      document.getElementById('swap-banner').style.display = swapMode ? 'block' : 'none';
+      renderGuestsView();
+    }
+
+    function handleSeatClick(guestId) {
+      if (!swapMode) {
+        openGuestModal(guestId);
+        return;
+      }
+
+      if (!firstSwapGuestId) {
+        firstSwapGuestId = guestId;
+        renderGuestsView();
+        showToast('Ora tocca il secondo posto da scambiare');
+        return;
+      }
+
+      if (firstSwapGuestId === guestId) {
+        firstSwapGuestId = null;
+        renderGuestsView();
+        return;
+      }
+
+      const g1 = getGuestById(firstSwapGuestId);
+      const g2 = getGuestById(guestId);
+      if (g1 && g2) {
+        const tempSeat = g1.seat;
+        g1.seat = g2.seat;
+        g2.seat = tempSeat;
+        showToast(`Scambiati ${g1.name} e ${g2.name}!`);
+      }
+
+      firstSwapGuestId = null;
+      swapMode = false;
+      document.getElementById('btn-swap-mode').classList.remove('active-swap');
+      document.getElementById('swap-banner').style.display = 'none';
+      saveState();
+    }
+
+    function addTwoSeats() {
+      const base = state.guests.length;
+      state.guests.push(
+        { id: 'g_' + Date.now() + '_1', name: `Ospite ${base + 1}`, status: 'yes', seat: base + 1, diets: [], isEmpty: false },
+        { id: 'g_' + Date.now() + '_2', name: `Ospite ${base + 2}`, status: 'yes', seat: base + 2, diets: [], isEmpty: false }
+      );
+      saveState();
+      showToast('🪑 Aggiunti 2 posti al tavolo!');
+    }
+
+    function renderGuestsView() {
+      const sorted = [...state.guests].sort((a, b) => (a.seat || 99) - (b.seat || 99));
+      sorted.forEach((g, idx) => { g.seat = idx + 1; });
+
+      const gridEl = document.getElementById('visual-table-grid');
+      const topGuest = sorted[0] || null;
+      const bottomGuest = sorted.length > 1 ? sorted[sorted.length - 1] : null;
+      const middleGuests = sorted.slice(1, sorted.length > 1 ? sorted.length - 1 : 1);
+      const half = Math.ceil(middleGuests.length / 2);
+      const leftGuests = middleGuests.slice(0, half);
+      const rightGuests = middleGuests.slice(half);
+
+      const renderSeatNode = (g) => {
+        if (!g) return '';
+        const isSwapSel = firstSwapGuestId === g.id;
+
+        if (g.isEmpty) {
+          return `
+            <div class="seat-node is-empty-seat ${isSwapSel ? 'swap-selected' : ''}" onclick="handleSeatClick('${g.id}')">
+              <span class="seat-num">#${g.seat}</span>
+              <div class="seat-avatar status-empty">🪑</div>
+              <span class="seat-name" style="color:var(--ink-faint);">Libero</span>
+              <div class="seat-icons">&nbsp;</div>
+            </div>
+          `;
+        }
+
+        const isMe = myGuestId && g.id === myGuestId;
+        const dishCount = state.items.filter(i => i.personId === g.id && isItemCovered(i)).length;
+        const dietIcons = (g.diets || [])
+          .map(dId => (DIET_OPTIONS.find(o => o.id === dId) || {}).short || '')
+          .join('');
+
+        return `
+          <div class="seat-node status-${g.status} ${isMe ? 'is-me-seat' : ''} ${isSwapSel ? 'swap-selected' : ''}" onclick="handleSeatClick('${g.id}')">
+            <span class="seat-num ${isMe ? 'me-badge' : ''}">${isMe ? 'TU' : '#' + g.seat}</span>
+            ${dishCount > 0 ? `<span class="seat-dishes-badge">🍽️${dishCount}</span>` : ''}
+            <div class="seat-avatar status-${g.status}">${getInitials(g.name)}</div>
+            <span class="seat-name">${escapeHtml(g.name)}</span>
+            <div class="seat-icons">${dietIcons || '&nbsp;'}</div>
+          </div>
+        `;
+      };
+
+      const yesCount = state.guests.filter(g => !g.isEmpty && g.status === 'yes').length;
+
+      gridEl.innerHTML = `
+        <div class="head-seat-top">${renderSeatNode(topGuest)}</div>
+        <div class="side-seats-col">${leftGuests.map(renderSeatNode).join('')}</div>
+        <div class="dining-table-surface">
+          <div class="table-runner"></div>
+          <div class="centerpiece-item">🎄 24 Dic</div>
+          <div class="centerpiece-candle">🕯️</div>
+          <div class="centerpiece-item">${yesCount} Presenti</div>
+        </div>
+        <div class="side-seats-col">${rightGuests.map(renderSeatNode).join('')}</div>
+        <div class="head-seat-bottom">${renderSeatNode(bottomGuest)}</div>
+      `;
+
+      const listEl = document.getElementById('guest-list-container');
+      listEl.innerHTML = sorted.map(g => {
+        if (g.isEmpty) {
+          return `
+            <div class="guest-card is-empty-card" onclick="openGuestModal('${g.id}')">
+              <div class="guest-info">
+                <div class="guest-avatar" style="border: 1.5px dashed var(--ink-faint); background: transparent;">
+                  🪑
+                  <span class="guest-seat-pill">#${g.seat}</span>
+                </div>
+                <div style="min-width: 0;">
+                  <div class="guest-name-row" style="color: var(--ink-muted);">Posto vuoto / Sedia libera</div>
+                  <div class="guest-sub">Tocca per assegnare un ospite o rimuovere</div>
+                </div>
+              </div>
+              <span style="font-size:0.78rem; color:var(--ink-faint); font-weight:700;">Modifica →</span>
+            </div>
+          `;
+        }
+
+        const isMe = myGuestId && g.id === myGuestId;
+        const dishCount = state.items.filter(i => i.personId === g.id && isItemCovered(i)).length;
+        const dietLabels = (g.diets || [])
+          .map(dId => (DIET_OPTIONS.find(o => o.id === dId) || {}).label || '')
+          .filter(Boolean);
+
+        return `
+          <div class="guest-card ${isMe ? 'is-me-card' : ''}">
+            <div class="guest-info" onclick="openGuestModal('${g.id}')">
+              <div class="guest-avatar">
+                ${getInitials(g.name)}
+                <span class="guest-seat-pill">#${g.seat}</span>
+              </div>
+              <div style="min-width: 0;">
+                <div class="guest-name-row">
+                  ${escapeHtml(g.name)} ${isMe ? '<span style="font-size:0.7rem; background:var(--gold-soft); color:var(--gold); padding:1px 6px; border-radius:6px; border:1px solid rgba(212,175,55,0.5);">TU</span>' : ''}
+                </div>
+                <div class="guest-sub">
+                  <span>🍽️ ${dishCount} ${dishCount === 1 ? 'portata' : 'portate'}</span>
+                  ${dietLabels.map(l => `<span>• ${l}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            <div class="status-pills">
+              <button class="st-btn ${g.status === 'yes' ? 'active-yes' : ''}" onclick="setGuestStatus('${g.id}', 'yes')">C'è</button>
+              <button class="st-btn ${g.status === 'maybe' ? 'active-maybe' : ''}" onclick="setGuestStatus('${g.id}', 'maybe')">Forse</button>
+              <button class="st-btn ${g.status === 'no' ? 'active-no' : ''}" onclick="setGuestStatus('${g.id}', 'no')">No</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setGuestStatus(guestId, status) {
+      const g = getGuestById(guestId);
+      if (g) {
+        g.status = status;
+        saveState();
+      }
+    }
+
+    function addGuestSlot(isEmpty = false) {
+      const nextNum = state.guests.length + 1;
+      const newGuest = {
+        id: 'g_' + Date.now(),
+        name: isEmpty ? 'Sedia libera' : `Ospite ${nextNum}`,
+        status: 'yes',
+        seat: nextNum,
+        diets: [],
+        isEmpty: isEmpty
+      };
+      state.guests.push(newGuest);
+      saveState();
+      if (!isEmpty) {
+        openGuestModal(newGuest.id);
+      } else {
+        showToast('🪑 Sedia vuota aggiunta al tavolo');
+      }
+    }
+
+    function renderSummaryView() {
+      // 1. RIQUADRO "I MIEI IMPEGNI"
+      const me = getMyGuest();
+      const myDutiesEl = document.getElementById('my-duties-card');
+
+      if (!me) {
+        myDutiesEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div style="font-weight:700; font-size:0.96rem; color:var(--ink);">👤 Chi sei tu?</div>
+              <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:2px;">
+                Seleziona il tuo nome per vedere qui il promemoria personale di cosa devi preparare o comprare.
+              </div>
+            </div>
+            <button class="tool-chip primary-chip" onclick="openWhoAmIModal()">Scegli nome</button>
+          </div>
+        `;
+      } else {
+        const myConfirmed = state.items.filter(i => i.personId === me.id && isItemCovered(i));
+        const myWishes = state.items.filter(i => i.personId === me.id && i.type === 'wish');
+
+        let dutiesBody = '';
+        if (myConfirmed.length === 0) {
+          dutiesBody = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Non hai ancora piatti o acquisti assegnati a tuo nome. Vai su <strong>Portate</strong> per aggiungerne uno!</p>`;
+        } else {
+          dutiesBody = myConfirmed.map(it => {
+            const actionLabel = it.type === 'cook' ? '👨‍🍳 Prepara' : '🛍️ Compra';
+            return `
+              <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); font-size:0.88rem;">
+                <div>
+                  <strong>${escapeHtml(it.name)}</strong>
+                  ${it.note ? `<span style="font-size:0.78rem; color:var(--ink-muted);"> (${escapeHtml(it.note)})</span>` : ''}
+                </div>
+                <span class="type-badge ${it.type === 'cook' ? 'type-cook' : 'type-buy'}">${actionLabel}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        if (myWishes.length > 0) {
+          dutiesBody += `<div style="font-size:0.76rem; color:var(--gold); margin-top:8px;">✨ Desideri in attesa che qualcuno si offra: ${myWishes.map(w => escapeHtml(w.name)).join(', ')}</div>`;
+        }
+
+        myDutiesEl.innerHTML = `
+          <h3 class="panel-title">
+            <span>⭐ I miei impegni (${escapeHtml(me.name)})</span>
+            <button class="tool-chip" style="padding:3px 8px; font-size:0.72rem;" onclick="openWhoAmIModal()">Cambia</button>
+          </h3>
+          ${dutiesBody}
+        `;
+      }
+
+      // 2. STATISTICHE
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      const yesCount = realGuests.filter(g => g.status === 'yes').length;
+      const maybeCount = realGuests.filter(g => g.status === 'maybe').length;
+      const confirmedDishes = state.items.filter(i => isItemCovered(i)).length;
+      const openCount = state.items.filter(i => i.type === 'wish' || i.type === 'tobuy').length;
+
+      document.getElementById('summary-stats-grid').innerHTML = `
+        <div class="stat-box">
+          <div class="stat-num">${yesCount}</div>
+          <div class="stat-label">Confermati (+${maybeCount} forse)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">${confirmedDishes}</div>
+          <div class="stat-label">Portate coperte</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">${openCount}</div>
+          <div class="stat-label">Da coprire / comprare</div>
+        </div>
+      `;
+
+      // 3. ORARIO & INDIRIZZO CLICCABILE
+      const addr = state.eventAddress || 'Via Demonte, Milano';
+      const timeStr = state.eventTime || 'Dalle 19:30';
+      document.getElementById('event-location-card').innerHTML = `
+        <h3 class="panel-title">
+          <span>📍 Dove e Quando</span>
+          <button class="tool-chip" style="padding:3px 8px; font-size:0.72rem;" onclick="openEventModal()">✎ Modifica</button>
+        </h3>
+        <div style="font-size:0.9rem; color:var(--ink);">
+          <div>🗓️ <strong>24 Dicembre</strong> • <strong>${escapeHtml(timeStr)}</strong></div>
+          <div style="margin-top:4px; color:var(--ink-muted);">🏠 ${escapeHtml(addr)}</div>
+        </div>
+        <a class="maps-btn" href="${getMapsUrl(addr)}" target="_blank" rel="noopener">
+          📍 Apri in Google Maps
+        </a>
+      `;
+
+      // 4. ALERT PORTATE MANCANTI
+      const mainCats = CATEGORIES.filter(c => c.id !== 'altro');
+      const emptyCats = mainCats.filter(
+        c => state.items.filter(i => i.category === c.id && isItemCovered(i)).length === 0
+      );
+      const alertBox = document.getElementById('balance-alerts-container');
+      if (emptyCats.length > 0) {
+        alertBox.innerHTML = `
+          <div class="alert-strip">
+            ⚠️ <strong>Portate ancora scoperte:</strong> ${emptyCats.map(c => c.label).join(', ')}.
+          </div>
+        `;
+      } else {
+        alertBox.innerHTML = `
+          <div class="alert-strip" style="background: var(--pine-green-soft); border-color: var(--pine-green); color: var(--pine-green);">
+            ✅ <strong>Menu completo!</strong> Tutte le portate principali hanno almeno un piatto confermato.
+          </div>
+        `;
+      }
+
+      // 5. LISTA DELLA SPESA (SOLO DA COMPRARE)
+      const toBuyItems = state.items.filter(i => i.type === 'tobuy');
+      const shopEl = document.getElementById('shopping-list-container');
+
+      if (toBuyItems.length === 0) {
+        shopEl.innerHTML = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Nessun prodotto da comprare in sospeso! Tutto ciò che è segnato come "Lo compro io" è già coperto.</p>`;
+      } else {
+        shopEl.innerHTML = toBuyItems.map(it => {
+          const cat = CATEGORIES.find(c => c.id === it.category);
+          return `
+            <div class="shopping-row ${it.bought ? 'bought' : ''}">
+              <div class="shopping-left" onclick="toggleItemBought('${it.id}')">
+                <span class="shop-check">${it.bought ? '✓' : ''}</span>
+                <div>
+                  <div style="font-weight: 600;">${escapeHtml(it.name)}</div>
+                  <div style="font-size: 0.74rem; color: var(--ink-muted);">
+                    ${cat ? cat.icon + ' ' + cat.label : ''}${it.note ? ' • ' + escapeHtml(it.note) : ''}
+                  </div>
+                </div>
+              </div>
+              <button class="shop-claim-mini" onclick="openClaimModal('${it.id}', 'buy')">🛍️ Lo compro io</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 6. ALLERGIE
+      const activeGuests = realGuests.filter(g => g.status !== 'no');
+      const guestsWithDiets = activeGuests.filter(g => g.diets && g.diets.length > 0);
+      const dietEl = document.getElementById('dietary-summary-container');
+
+      if (guestsWithDiets.length === 0) {
+        dietEl.innerHTML = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Nessuna allergia o intolleranza segnalata tra i presenti.</p>`;
+      } else {
+        dietEl.innerHTML = guestsWithDiets.map(g => {
+          const tags = g.diets
+            .map(dId => (DIET_OPTIONS.find(o => o.id === dId) || {}).label || '')
+            .join(', ');
+          return `
+            <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border); font-size:0.86rem;">
+              <strong>${escapeHtml(g.name)} ${g.status === 'maybe' ? '(Forse)' : ''}</strong>
+              <span style="color:var(--pine-green); font-weight:600;">${tags}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleItemBought(id) {
+      const it = state.items.find(i => i.id === id);
+      if (it) {
+        it.bought = !it.bought;
+        saveState();
+      }
+    }
+
+    function openItemModal(itemId = null, prefillCategory = null) {
+      const catSelect = document.getElementById('item-category');
+      catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.label}</option>`).join('');
+
+      const personSelect = document.getElementById('item-person');
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      personSelect.innerHTML = realGuests.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+
+      const delBtn = document.getElementById('delete-item-btn');
+
+      if (itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        document.getElementById('item-modal-title').textContent = 'Modifica Voce';
+        document.getElementById('item-id').value = item.id;
+        catSelect.value = item.category;
+        document.getElementById('item-name').value = item.name;
+        document.getElementById('item-note').value = item.note || '';
+        personSelect.value = item.personId || (realGuests[0] && realGuests[0].id);
+        selectItemType(item.type);
+        delBtn.style.display = 'block';
+      } else {
+        document.getElementById('item-modal-title').textContent = 'Aggiungi al Menu';
+        document.getElementById('item-id').value = '';
+        catSelect.value = prefillCategory || (selectedCategory !== 'all' ? selectedCategory : 'antipasti');
+        document.getElementById('item-name').value = '';
+        document.getElementById('item-note').value = '';
+        if (myGuestId && realGuests.some(g => g.id === myGuestId)) {
+          personSelect.value = myGuestId;
+        }
+        selectItemType('cook');
+        delBtn.style.display = 'none';
+      }
+
+      document.getElementById('item-modal').classList.add('open');
+    }
+
+    function selectItemType(type) {
+      currentItemType = type;
+      document.querySelectorAll('#item-type-cards .radio-card').forEach(card => {
+        card.classList.toggle('selected', card.dataset.type === type);
+      });
+      const label = document.getElementById('item-person-label');
+      if (type === 'wish') {
+        label.textContent = 'Chi lo desidera?';
+      } else if (type === 'tobuy') {
+        label.textContent = 'Chi lo segnala da comprare?';
+      } else {
+        label.textContent = 'Chi lo porta / prepara?';
+      }
+    }
+
+    function saveMenuItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('item-id').value;
+      const category = document.getElementById('item-category').value;
+      const name = document.getElementById('item-name').value.trim();
+      const personId = document.getElementById('item-person').value;
+      const note = document.getElementById('item-note').value.trim();
+
+      if (!name) return;
+
+      if (id) {
+        const existing = state.items.find(i => i.id === id);
+        if (existing) {
+          existing.category = category;
+          existing.name = name;
+          existing.type = currentItemType;
+          existing.personId = personId;
+          existing.note = note;
+        }
+        showToast('Voce aggiornata!');
+      } else {
+        state.items.push({
+          id: 'i_' + Date.now(),
+          category,
+          name,
+          type: currentItemType,
+          personId,
+          note,
+          likes: 0,
+          liked: false,
+          bought: false
+        });
+        showToast(currentItemType === 'tobuy' ? 'Aggiunto alla lista della spesa!' : 'Aggiunto al menu!');
+      }
+
+      closeModal('item-modal');
+      saveState();
+    }
+
+    function deleteMenuItem() {
+      const id = document.getElementById('item-id').value;
+      const target = state.items.find(i => i.id === id);
+      if (target) {
+        registerUndo(`"${target.name}" eliminato`, state);
+      }
+      state.items = state.items.filter(i => i.id !== id);
+      closeModal('item-modal');
+      saveState();
+    }
+
+    function toggleEmptySeatFields(isEmpty) {
+      document.getElementById('guest-status-group').style.display = isEmpty ? 'none' : 'block';
+      document.getElementById('guest-diet-group').style.display = isEmpty ? 'none' : 'block';
+      document.getElementById('guest-dishes-group').style.display = isEmpty ? 'none' : 'block';
+      const nameInp = document.getElementById('guest-name');
+      if (isEmpty && !nameInp.value.trim()) {
+        nameInp.value = 'Sedia libera';
+      } else if (!isEmpty && nameInp.value === 'Sedia libera') {
+        nameInp.value = '';
+      }
+    }
+
+    function openGuestModal(guestId) {
+      const g = getGuestById(guestId);
+      if (!g) return;
+
+      document.getElementById('guest-id').value = g.id;
+      document.getElementById('guest-is-empty').checked = Boolean(g.isEmpty);
+      document.getElementById('guest-name').value = g.name;
+      document.getElementById('guest-status').value = g.status;
+      toggleEmptySeatFields(Boolean(g.isEmpty));
+
+      const seatSel = document.getElementById('guest-seat');
+      seatSel.innerHTML = state.guests.map((_, idx) => {
+        const s = idx + 1;
+        return `<option value="${s}" ${g.seat === s ? 'selected' : ''}>Posto #${s}</option>`;
+      }).join('');
+
+      const dietWrap = document.getElementById('guest-diet-chips');
+      dietWrap.innerHTML = DIET_OPTIONS.map(opt => {
+        const active = (g.diets || []).includes(opt.id);
+        return `
+          <button type="button" class="diet-chip ${active ? 'selected' : ''}" data-diet="${opt.id}" onclick="this.classList.toggle('selected')">
+            ${opt.label}
+          </button>
+        `;
+      }).join('');
+
+      const assigned = state.items.filter(i => i.personId === g.id);
+      const assignedBox = document.getElementById('guest-assigned-dishes');
+      if (assigned.length === 0) {
+        assignedBox.textContent = 'Nessun piatto ancora assegnato.';
+      } else {
+        assignedBox.innerHTML = assigned.map(i => {
+          const tLabel = i.type === 'wish' ? 'Desiderio' : i.type === 'tobuy' ? 'Da comprare' : i.type === 'buy' ? 'Compra (già preso)' : 'Prepara';
+          return `• ${escapeHtml(i.name)} (${tLabel})`;
+        }).join('<br/>');
+      }
+
+      document.getElementById('remove-guest-btn').style.display = state.guests.length > 2 ? 'block' : 'none';
+      document.getElementById('guest-modal').classList.add('open');
+    }
+
+    function saveGuestDetails(e) {
+      e.preventDefault();
+      const id = document.getElementById('guest-id').value;
+      const g = getGuestById(id);
+      if (!g) return;
+
+      const isEmpty = document.getElementById('guest-is-empty').checked;
+      const newSeat = parseInt(document.getElementById('guest-seat').value, 10);
+      if (newSeat && newSeat !== g.seat) {
+        const other = state.guests.find(x => x.seat === newSeat && x.id !== g.id);
+        if (other) other.seat = g.seat;
+        g.seat = newSeat;
+      }
+
+      g.isEmpty = isEmpty;
+      g.name = document.getElementById('guest-name').value.trim() || (isEmpty ? 'Sedia libera' : g.name);
+      g.status = isEmpty ? 'no' : document.getElementById('guest-status').value;
+      g.diets = isEmpty ? [] : Array.from(document.querySelectorAll('#guest-diet-chips .diet-chip.selected'))
+        .map(btn => btn.dataset.diet);
+
+      closeModal('guest-modal');
+      saveState();
+      showToast('Posto aggiornato');
+    }
+
+    function removeGuestSlot() {
+      const id = document.getElementById('guest-id').value;
+      const target = getGuestById(id);
+      if (target) {
+        registerUndo(`Posto "${target.name}" rimosso`, state);
+      }
+      state.guests = state.guests.filter(g => g.id !== id);
+      closeModal('guest-modal');
+      saveState();
+    }
+
+    function openEventModal() {
+      document.getElementById('input-event-title').value = state.eventTitle;
+      document.getElementById('input-event-time').value = state.eventTime || 'Dalle 19:30';
+      document.getElementById('input-event-address').value = state.eventAddress || 'Via Demonte, Milano';
+      document.getElementById('event-modal').classList.add('open');
+    }
+
+    function saveEventMeta(e) {
+      e.preventDefault();
+      state.eventTitle = document.getElementById('input-event-title').value.trim() || 'Cena della Vigilia';
+      state.eventTime = document.getElementById('input-event-time').value.trim();
+      state.eventAddress = document.getElementById('input-event-address').value.trim();
+      closeModal('event-modal');
+      saveState();
+      showToast('Dettagli evento aggiornati');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function openPresentationMode() {
+      const overlay = document.getElementById('presentation-overlay');
+      const content = document.getElementById('presentation-content');
+      const yesCount = state.guests.filter(g => !g.isEmpty && g.status === 'yes').length;
+
+      let coursesHtml = '';
+      CATEGORIES.forEach(cat => {
+        const dishes = state.items.filter(i => i.category === cat.id && isItemCovered(i));
+        if (dishes.length === 0) return;
+
+        coursesHtml += `
+          <div class="menu-course-block">
+            <div class="menu-course-title">${cat.label}</div>
+            ${dishes.map(d => {
+              const chef = getGuestById(d.personId);
+              return `
+                <div class="menu-dish-entry">
+                  <div class="menu-dish-title">${escapeHtml(d.name)}</div>
+                  <div class="menu-dish-sub">
+                    ${d.note ? escapeHtml(d.note) + ' • ' : ''}a cura di ${chef ? escapeHtml(chef.name) : 'Famiglia'}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      });
+
+      const subLine = [state.eventTime, state.eventAddress].filter(Boolean).join(' • ');
+
+      content.innerHTML = `
+        <div style="font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:#8B1E24; font-weight:700;">
+          Menu delle Feste • 24 Dicembre
+        </div>
+        <h1 style="font-size:2.1rem; margin:8px 0 4px; color:#1C1917;">${escapeHtml(state.eventTitle)}</h1>
+        <div style="font-size:0.9rem; color:#6B5E57; font-style:italic;">${escapeHtml(subLine)}</div>
+        <div class="menu-ornament">✦ ❖ ✦</div>
+        ${coursesHtml || '<p style="font-style:italic; color:#6B5E57;">Nessuna portata confermata nel menu.</p>'}
+        <div class="menu-ornament">✦ ❖ ✦</div>
+        <div style="font-size:0.82rem; color:#8B1E24; font-weight:700; margin-top:10px;">
+          Buona Vigilia a tutti i ${yesCount} commensali!
+        </div>
+      `;
+
+      overlay.classList.add('open');
+    }
+
+    function closePresentationMode() {
+      document.getElementById('presentation-overlay').classList.remove('open');
+    }
+
+    function exportMenuImage() {
+      const yesCount = state.guests.filter(g => !g.isEmpty && g.status === 'yes').length;
+      const activeCourses = CATEGORIES.map(cat => ({
+        label: cat.label.toUpperCase(),
+        dishes: state.items.filter(i => i.category === cat.id && isItemCovered(i))
+      })).filter(c => c.dishes.length > 0);
+
+      let totalDishLines = 0;
+      activeCourses.forEach(c => { totalDishLines += c.dishes.length; });
+      const W = 1000;
+      const H = Math.max(1280, 460 + activeCourses.length * 95 + totalDishLines * 78);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FCF9F2';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#8B1E24';
+      ctx.lineWidth = 10;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      ctx.strokeStyle = '#C5A059';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(46, 46, W - 92, H - 92);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#8B1E24';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText('MENU DELLE FESTE  •  24 DICEMBRE', W / 2, 112);
+
+      ctx.fillStyle = '#1C1917';
+      ctx.font = 'bold 54px Georgia, serif';
+      ctx.fillText(state.eventTitle, W / 2, 178);
+
+      const subLine = [state.eventTime, state.eventAddress].filter(Boolean).join('  •  ');
+      ctx.fillStyle = '#6B5E57';
+      ctx.font = 'italic 24px Georgia, serif';
+      ctx.fillText(subLine, W / 2, 222);
+
+      ctx.fillStyle = '#C5A059';
+      ctx.font = '26px Georgia, serif';
+      ctx.fillText('✦   ❖   ✦', W / 2, 272);
+
+      let y = 340;
+
+      if (activeCourses.length === 0) {
+        ctx.fillStyle = '#6B5E57';
+        ctx.font = 'italic 26px Georgia, serif';
+        ctx.fillText('Nessuna portata ancora confermata nel menu.', W / 2, y + 60);
+      } else {
+        activeCourses.forEach(course => {
+          ctx.fillStyle = '#8B1E24';
+          ctx.font = 'bold 26px Georgia, serif';
+          ctx.fillText(course.label, W / 2, y);
+
+          const titleWidth = ctx.measureText(course.label).width;
+          ctx.strokeStyle = '#C5A059';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - titleWidth / 2 - 14, y + 10);
+          ctx.lineTo(W / 2 + titleWidth / 2 + 14, y + 10);
+          ctx.stroke();
+
+          y += 48;
+
+          course.dishes.forEach(d => {
+            const chef = getGuestById(d.personId);
+            const chefName = chef ? chef.name : 'Famiglia';
+
+            ctx.fillStyle = '#1C1917';
+            ctx.font = 'bold 27px Georgia, serif';
+            let dishTitle = d.name;
+            while (ctx.measureText(dishTitle).width > W - 180 && dishTitle.length > 10) {
+              dishTitle = dishTitle.slice(0, -4) + '...';
+            }
+            ctx.fillText(dishTitle, W / 2, y);
+
+            y += 30;
+            ctx.fillStyle = '#6B5E57';
+            ctx.font = 'italic 20px Georgia, serif';
+            const subDishLine = `${d.note ? d.note + '  •  ' : ''}a cura di ${chefName}`;
+            ctx.fillText(subDishLine, W / 2, y);
+
+            y += 46;
+          });
+
+          y += 28;
+        });
+      }
+
+      const footerY = H - 95;
+      ctx.fillStyle = '#C5A059';
+      ctx.font = '24px Georgia, serif';
+      ctx.fillText('✦   ❖   ✦', W / 2, footerY - 38);
+
+      ctx.fillStyle = '#8B1E24';
+      ctx.font = 'bold 22px Georgia, serif';
+      ctx.fillText(`Buona Vigilia a tutti i ${yesCount} commensali!`, W / 2, footerY);
+
+      const link = document.createElement('a');
+      link.download = 'menu-24-dicembre.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Foto del Menu elegante salvata!');
+    }
+
+    function openPlaceCards() {
+      const activeGuests = [...state.guests]
+        .filter(g => !g.isEmpty && g.status !== 'no')
+        .sort((a, b) => (a.seat || 99) - (b.seat || 99));
+
+      const grid = document.getElementById('placecards-grid');
+      grid.innerHTML = activeGuests.map(g => `
+        <div class="place-card-tent">
+          <div class="tent-top">
+            <div style="font-size:1.1rem;">🎄</div>
+            <div style="font-family:'Playfair Display',serif; font-weight:700; color:#8B1E24; font-size:1rem;">
+              Buona Vigilia!
+            </div>
+            <div style="font-size:0.72rem; color:#6B5E57;">${escapeHtml(state.eventTitle)} • 24 Dicembre</div>
+          </div>
+          <div class="tent-fold-line">✂ - - - - PIEGARE QUI - - - - ✂</div>
+          <div class="tent-bottom">
+            <div class="tent-seat-label">Posto N° ${g.seat}</div>
+            <div class="tent-guest-name">${escapeHtml(g.name)}</div>
+            <div style="color:#C5A059; font-size:0.85rem;">✦ 🎄 ✦</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('placecards-overlay').classList.add('open');
+    }
+
+    function closePlaceCards() {
+      document.getElementById('placecards-overlay').classList.remove('open');
+    }
+
+    function copyWhatsAppSummary() {
+      const realGuests = state.guests.filter(g => !g.isEmpty);
+      const yesGuests = realGuests.filter(g => g.status === 'yes');
+      const maybeGuests = realGuests.filter(g => g.status === 'maybe');
+
+      let text = `🎄 *${state.eventTitle.toUpperCase()}*\n`;
+      if (state.eventTime) text += `🕒 *Orario:* ${state.eventTime}\n`;
+      if (state.eventAddress) text += `📍 *Dove:* ${state.eventAddress} (${getMapsUrl(state.eventAddress)})\n`;
+
+      text += `\n👥 *PRESENTI (${yesGuests.length}):* ${yesGuests.map(g => g.name).join(', ')}\n`;
+      if (maybeGuests.length > 0) {
+        text += `🤔 *FORSE (${maybeGuests.length}):* ${maybeGuests.map(g => g.name).join(', ')}\n`;
+      }
+
+      const dietNotes = realGuests
+        .filter(g => g.status !== 'no' && g.diets && g.diets.length > 0)
+        .map(g => `${g.name} (${g.diets.map(d => (DIET_OPTIONS.find(o => o.id === d) || {}).label).join(', ')})`);
+      if (dietNotes.length > 0) {
+        text += `🥗 *NOTE ALIMENTARI:* ${dietNotes.join(' • ')}\n`;
+      }
+
+      text += `\n🍽️ *MENU:*\n`;
+      CATEGORIES.forEach(cat => {
+        const items = state.items.filter(i => i.category === cat.id);
+        if (items.length === 0) return;
+        text += `\n*${cat.icon} ${cat.label}*\n`;
+        items.forEach(it => {
+          const p = getGuestById(it.personId);
+          const pName = p ? p.name : 'Qualcuno';
+          const tag = it.type === 'wish'
+            ? `✨ Desiderio di ${pName}`
+            : it.type === 'tobuy'
+              ? `🛒 Da comprare`
+              : it.type === 'buy'
+                ? `🛍️ Compra ${pName}`
+                : `👨‍🍳 Prepara ${pName}`;
+          text += `• ${it.name}${it.note ? ` (${it.note})` : ''} — _${tag}_\n`;
+        });
+      });
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Menu copiato! Incollalo su WhatsApp');
+      }).catch(() => {
+        alert(text);
+      });
+    }
+
+    function initPWA() {
+      const manifest = {
+        name: 'Natale 2026 • Vigilia',
+        short_name: 'Natale 2026',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#FAF7F2',
+        theme_color: '#691419',
+        icons: [
+          {
+            src: document.getElementById('apple-touch-icon').href,
+            sizes: '512x512',
+            type: 'image/svg+xml'
+          }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(regs => {
+          regs.forEach(r => r.unregister());
+        }).catch(() => {});
+      }
+    }
+
+    initPWA();
+    initThemeAndSnow();
+    updateCountdown();
+    setInterval(updateCountdown, 30000);
+    renderAll();
+    pullFromCloud(false).then(() => {
+      if (!myGuestId) {
+        setTimeout(() => openWhoAmIModal(), 450);
+      }
+    });
 
     setInterval(() => pullFromCloud(false), 4000);
     document.addEventListener('visibilitychange', () => {
