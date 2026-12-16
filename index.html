@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Vigilia 24 Dicembre • Tavolata & Menu</title>
+  <title>Natale 2026 • 24 & 25 Dicembre</title>
 
   <!-- PWA & Mobile Meta Tags -->
   <meta name="theme-color" content="#691419" />
@@ -11,7 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Natale 2026" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="description" content="Organizzatore condiviso per la Cena della Vigilia del 24 Dicembre." />
+  <meta name="description" content="Organizzatore condiviso per la Vigilia (24 Dicembre) e il Pranzo di Natale (25 Dicembre)." />
 
   <!-- Icona SVG inline -->
   <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%237F1D1D'/%3E%3Ccircle cx='256' cy='256' r='205' fill='none' stroke='%23D4AF37' stroke-width='8'/%3E%3Cpath d='M256 105 L325 225 H285 L345 325 H275 V395 H237 V325 H167 L227 225 H187 Z' fill='%231B4332' stroke='%23FBF9F5' stroke-width='6' stroke-linejoin='round'/%3E%3Ccircle cx='256' cy='96' r='16' fill='%23D4AF37'/%3E%3C/svg%3E" />
@@ -154,6 +154,11 @@
       font-size: 20px;
       flex-shrink: 0;
       box-shadow: 0 4px 12px rgba(139, 30, 36, 0.28);
+      transition: background 0.25s ease;
+    }
+
+    .brand-badge.day25 {
+      background: linear-gradient(135deg, #1B4332, #0F291E);
     }
 
     .event-title-btn {
@@ -278,6 +283,46 @@
       50% { transform: scale(1.09); }
     }
 
+    /* SELETTORE GIORNO 24 / 25 DICEMBRE */
+    .day-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 9px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .day-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .day-tab-btn.active-24 {
+      background: linear-gradient(135deg, #8B1E24, #5E1116);
+      color: #FFF;
+      box-shadow: 0 3px 10px rgba(139, 30, 36, 0.28);
+    }
+
+    .day-tab-btn.active-25 {
+      background: linear-gradient(135deg, #1B4332, #122E22);
+      color: #FFF;
+      box-shadow: 0 3px 10px rgba(27, 67, 50, 0.28);
+    }
+
     /* Music Player Mini Bar */
     .music-bar {
       margin-top: 8px;
@@ -375,7 +420,12 @@
       box-shadow: 0 12px 28px rgba(139, 30, 36, 0.25);
       position: relative;
       overflow: hidden;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, background 0.25s ease;
+    }
+
+    .elegant-menu-hero.hero-day25 {
+      background: linear-gradient(135deg, #0D2219 0%, #1B4332 55%, #2D6A4F 100%);
+      box-shadow: 0 12px 28px rgba(27, 67, 50, 0.25);
     }
 
     .elegant-menu-hero:active {
@@ -1915,7 +1965,7 @@
     <header class="top-header">
       <div class="header-row">
         <div class="brand-title-wrap">
-          <div class="brand-badge">🎄</div>
+          <div class="brand-badge" id="brand-badge">🎄</div>
           <div style="min-width: 0;">
             <button class="event-title-btn" onclick="openEventModal()" title="Modifica titolo, orario e indirizzo">
               <h1 class="event-title">
@@ -1924,7 +1974,7 @@
               </h1>
             </button>
             <div class="event-subtitle">
-              <span id="header-event-subtitle">24 Dicembre • Dalle 19:30</span>
+              <span id="header-event-subtitle">24 Dic • Dalle 19:30</span>
               <span class="sync-badge" id="sync-status-badge" onclick="forceCloudPull(true)">Connessione...</span>
             </div>
           </div>
@@ -1936,8 +1986,18 @@
           </button>
           <button class="icon-toggle-btn" id="btn-music-toggle" onclick="toggleChristmasMusic()" title="Musica Natalizia">🎵</button>
           <button class="icon-toggle-btn active" id="btn-snow-toggle" onclick="toggleSnow()" title="Attiva/Disattiva Neve">❄️</button>
-          <button class="icon-toggle-btn" id="btn-theme-toggle" onclick="toggleDarkMode()" title="Tema Notte di Vigilia">🌙</button>
+          <button class="icon-toggle-btn" id="btn-theme-toggle" onclick="toggleDarkMode()" title="Tema Notte">🌙</button>
         </div>
+      </div>
+
+      <!-- SELETTORE 24 / 25 DICEMBRE -->
+      <div class="day-switcher">
+        <button class="day-tab-btn active-24" id="btn-day-24" onclick="switchEventDay('24')">
+          🎄 24 Dic • Vigilia
+        </button>
+        <button class="day-tab-btn" id="btn-day-25" onclick="switchEventDay('25')">
+          🎅 25 Dic • Natale
+        </button>
       </div>
 
       <!-- Carillon Natalizio Bar -->
@@ -1963,11 +2023,11 @@
 
     <!-- VIEW 1: MENU -->
     <main id="view-menu" class="view-section active">
-      <div class="elegant-menu-hero" onclick="openPresentationMode()">
+      <div class="elegant-menu-hero" id="elegant-menu-hero" onclick="openPresentationMode()">
         <div class="hero-left">
           <div class="hero-emblem">📜</div>
           <div style="min-width: 0;">
-            <div class="hero-kicker">24 Dicembre • Carta Ufficiale</div>
+            <div class="hero-kicker" id="hero-kicker">24 Dicembre • Carta Ufficiale</div>
             <h2 class="hero-title">Guarda il Menu Elegante</h2>
             <p class="hero-desc">Impaginato su pergamena e scaricabile come foto</p>
           </div>
@@ -2053,7 +2113,7 @@
       <div class="action-grid">
         <button class="big-action-btn featured" onclick="openPresentationMode()">
           <span class="big-action-icon">📜</span>
-          <span class="big-action-label">Carta del Menu Elegante (24 Dicembre)</span>
+          <span class="big-action-label" id="summary-menu-btn-label">Carta del Menu Elegante (24 Dicembre)</span>
           <span class="big-action-sub">Visualizza la carta completa e salvala come immagine PNG</span>
         </button>
         <button class="big-action-btn green-featured" onclick="copyWhatsAppSummary()">
@@ -2123,7 +2183,7 @@
         <button class="close-sheet-btn" onclick="closeModal('whoami-modal')">✕</button>
       </div>
       <p style="font-size: 0.85rem; color: var(--ink-muted); margin: 0 0 14px;">
-        Seleziona il tuo nome: l'app lo ricorderà su questo telefono per pre-compilare i tuoi piatti e mostrarti i tuoi impegni.
+        Seleziona il tuo nome: l'app lo ricorderà su questo telefono per pre-compilare i tuoi piatti e mostrarti i tuoi impegni (sia per il 24 che per il 25).
       </p>
       <div class="whoami-grid" id="whoami-grid"></div>
       <button type="button" class="btn-danger" style="background: var(--bg-subtle); color: var(--ink-muted); border-color: var(--border);" onclick="selectWhoAmI(null)">
@@ -2292,7 +2352,7 @@
     <div class="bottom-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Dettagli Evento & Luogo</h3>
+        <h3 class="sheet-title" id="event-modal-title">Dettagli Evento & Luogo</h3>
         <button class="close-sheet-btn" onclick="closeModal('event-modal')">✕</button>
       </div>
       <form onsubmit="saveEventMeta(event)">
@@ -2505,12 +2565,59 @@
     }
 
     /* ==========================================================
-       1. ENDPOINT REST DIRETTO FIREBASE (natale-tavolata-2026)
+       1. CONFIGURAZIONE MULTI-GIORNO (24 E 25 DICEMBRE) & FIREBASE
        ========================================================== */
-    const FIREBASE_DB_URL = 'https://natale-tavolata-2026-default-rtdb.europe-west1.firebasedatabase.app/natale_tavolata_2026_live.json';
-    const STORAGE_KEY = 'natale_tavolata_clean_2026_v6';
+    const FIREBASE_BASE = 'https://natale-tavolata-2026-default-rtdb.europe-west1.firebasedatabase.app';
+    const ACTIVE_DAY_KEY = 'natale_tavolata_active_day';
     const THEME_KEY = 'natale_tavolata_dark_mode';
     const WHOAMI_KEY = 'natale_tavolata_whoami_id';
+
+    const DAY_CONFIGS = {
+      '24': {
+        dayNum: 24,
+        dateLabel: '24 Dicembre',
+        shortDate: '24 Dic',
+        badgeIcon: '🎄',
+        targetHour: 19,
+        targetMinute: 30,
+        firebaseUrl: `${FIREBASE_BASE}/natale_tavolata_2026_live.json`,
+        storageKey: 'natale_tavolata_clean_2026_v6',
+        defaultTitle: 'Cena della Vigilia',
+        defaultTime: 'Dalle 19:30',
+        defaultAddress: 'Via Demonte, Milano',
+        defaultItems: [
+          { id: 'i1', category: 'antipasti', name: 'Tagliere di salumi, formaggi e miele', type: 'buy', personId: 'g4', note: 'Con gnocco fritto', likes: 3, liked: false, bought: false },
+          { id: 'i2', category: 'antipasti', name: 'Insalata russa della tradizione', type: 'cook', personId: 'g1', note: '', likes: 5, liked: true, bought: false },
+          { id: 'i3', category: 'primi', name: 'Tortellini in brodo di cappone', type: 'cook', personId: 'g1', note: 'Fatti a mano', likes: 6, liked: true, bought: false },
+          { id: 'i4', category: 'primi', name: 'Lasagne ai funghi porcini e taleggio', type: 'cook', personId: 'g3', note: 'Opzione vegetariana', likes: 4, liked: false, bought: false },
+          { id: 'i5', category: 'secondi', name: 'Arrosto di vitello alle erbe', type: 'cook', personId: 'g8', note: 'Con salsa all’arancia', likes: 3, liked: false, bought: false },
+          { id: 'i6', category: 'contorni', name: 'Patate al forno al rosmarino', type: 'cook', personId: 'g2', note: '2 teglie grandi', likes: 4, liked: false, bought: false },
+          { id: 'i7', category: 'beveraggio', name: 'Prosecco Valdobbiadene & Franciacorta', type: 'buy', personId: 'g6', note: '4 bottiglie in fresco', likes: 5, liked: false, bought: false },
+          { id: 'i8', category: 'dolce', name: 'Panettone artigianale con crema al mascarpone', type: 'buy', personId: 'g5', note: '', likes: 6, liked: true, bought: false },
+          { id: 'i9', category: 'dolce', name: 'Torrone morbido alle mandorle', type: 'wish', personId: 'g12', note: 'Chi lo porta?', likes: 2, liked: false, bought: false },
+          { id: 'i10', category: 'altro', name: 'Pane casereccio, grissini e ghiaccio', type: 'tobuy', personId: 'g2', note: 'Da prendere il 24 mattina', likes: 1, liked: false, bought: false }
+        ]
+      },
+      '25': {
+        dayNum: 25,
+        dateLabel: '25 Dicembre',
+        shortDate: '25 Dic',
+        badgeIcon: '🎅',
+        targetHour: 12,
+        targetMinute: 30,
+        firebaseUrl: `${FIREBASE_BASE}/natale_tavolata_2026_day25.json`,
+        storageKey: 'natale_tavolata_clean_2026_day25_v1',
+        defaultTitle: 'Pranzo di Natale',
+        defaultTime: 'Dalle 12:30',
+        defaultAddress: 'Via Demonte, Milano',
+        defaultItems: [
+          { id: 'n1', category: 'antipasti', name: 'Antipasto misto di Natale & vol-au-vent', type: 'wish', personId: 'g2', note: 'Chi si offre?', likes: 2, liked: false, bought: false },
+          { id: 'n2', category: 'primi', name: 'Cannelloni ricotta e spinaci al forno', type: 'wish', personId: 'g3', note: '', likes: 3, liked: false, bought: false },
+          { id: 'n3', category: 'secondi', name: 'Cappone ripieno o brasato al Barolo', type: 'wish', personId: 'g1', note: '', likes: 2, liked: false, bought: false },
+          { id: 'n4', category: 'dolce', name: 'Pandoro farcito & frutta secca', type: 'tobuy', personId: 'g5', note: 'Da comprare', likes: 1, liked: false, bought: false }
+        ]
+      }
+    };
 
     const CATEGORIES = [
       { id: 'antipasti', label: 'Antipasti', icon: '🧀' },
@@ -2531,40 +2638,35 @@
       { id: 'sober', label: '🧃 Astemio', short: '🧃' }
     ];
 
-    const DEFAULT_STATE = {
-      updatedAt: 0,
-      eventTitle: 'Cena della Vigilia',
-      eventTime: 'Dalle 19:30',
-      eventAddress: 'Via Demonte, Milano',
-      guests: [
-        { id: 'g1', name: 'Nonna Maria', status: 'yes', seat: 1, diets: [], isEmpty: false },
-        { id: 'g2', name: 'Marco', status: 'yes', seat: 2, diets: [], isEmpty: false },
-        { id: 'g3', name: 'Elena', status: 'yes', seat: 3, diets: ['veg'], isEmpty: false },
-        { id: 'g4', name: 'Luca', status: 'yes', seat: 4, diets: [], isEmpty: false },
-        { id: 'g5', name: 'Giulia', status: 'yes', seat: 5, diets: ['gf'], isEmpty: false },
-        { id: 'g6', name: 'Zio Paolo', status: 'yes', seat: 6, diets: [], isEmpty: false },
-        { id: 'g7', name: 'Nonno Gianni', status: 'yes', seat: 7, diets: [], isEmpty: false },
-        { id: 'g8', name: 'Zia Anna', status: 'yes', seat: 8, diets: [], isEmpty: false },
-        { id: 'g9', name: 'Davide', status: 'maybe', seat: 9, diets: [], isEmpty: false },
-        { id: 'g10', name: 'Sofia', status: 'maybe', seat: 10, diets: ['lactose'], isEmpty: false },
-        { id: 'g11', name: 'Matteo', status: 'no', seat: 11, diets: [], isEmpty: false },
-        { id: 'g12', name: 'Leo', status: 'yes', seat: 12, diets: ['kid', 'sober'], isEmpty: false }
-      ],
-      items: [
-        { id: 'i1', category: 'antipasti', name: 'Tagliere di salumi, formaggi e miele', type: 'buy', personId: 'g4', note: 'Con gnocco fritto', likes: 3, liked: false, bought: false },
-        { id: 'i2', category: 'antipasti', name: 'Insalata russa della tradizione', type: 'cook', personId: 'g1', note: '', likes: 5, liked: true, bought: false },
-        { id: 'i3', category: 'primi', name: 'Tortellini in brodo di cappone', type: 'cook', personId: 'g1', note: 'Fatti a mano', likes: 6, liked: true, bought: false },
-        { id: 'i4', category: 'primi', name: 'Lasagne ai funghi porcini e taleggio', type: 'cook', personId: 'g3', note: 'Opzione vegetariana', likes: 4, liked: false, bought: false },
-        { id: 'i5', category: 'secondi', name: 'Arrosto di vitello alle erbe', type: 'cook', personId: 'g8', note: 'Con salsa all’arancia', likes: 3, liked: false, bought: false },
-        { id: 'i6', category: 'contorni', name: 'Patate al forno al rosmarino', type: 'cook', personId: 'g2', note: '2 teglie grandi', likes: 4, liked: false, bought: false },
-        { id: 'i7', category: 'beveraggio', name: 'Prosecco Valdobbiadene & Franciacorta', type: 'buy', personId: 'g6', note: '4 bottiglie in fresco', likes: 5, liked: false, bought: false },
-        { id: 'i8', category: 'dolce', name: 'Panettone artigianale con crema al mascarpone', type: 'buy', personId: 'g5', note: '', likes: 6, liked: true, bought: false },
-        { id: 'i9', category: 'dolce', name: 'Torrone morbido alle mandorle', type: 'wish', personId: 'g12', note: 'Chi lo porta?', likes: 2, liked: false, bought: false },
-        { id: 'i10', category: 'altro', name: 'Pane casereccio, grissini e ghiaccio', type: 'tobuy', personId: 'g2', note: 'Da prendere il 24 mattina', likes: 1, liked: false, bought: false }
-      ]
-    };
+    const BASE_GUESTS = [
+      { id: 'g1', name: 'Nonna Maria', status: 'yes', seat: 1, diets: [], isEmpty: false },
+      { id: 'g2', name: 'Marco', status: 'yes', seat: 2, diets: [], isEmpty: false },
+      { id: 'g3', name: 'Elena', status: 'yes', seat: 3, diets: ['veg'], isEmpty: false },
+      { id: 'g4', name: 'Luca', status: 'yes', seat: 4, diets: [], isEmpty: false },
+      { id: 'g5', name: 'Giulia', status: 'yes', seat: 5, diets: ['gf'], isEmpty: false },
+      { id: 'g6', name: 'Zio Paolo', status: 'yes', seat: 6, diets: [], isEmpty: false },
+      { id: 'g7', name: 'Nonno Gianni', status: 'yes', seat: 7, diets: [], isEmpty: false },
+      { id: 'g8', name: 'Zia Anna', status: 'yes', seat: 8, diets: [], isEmpty: false },
+      { id: 'g9', name: 'Davide', status: 'maybe', seat: 9, diets: [], isEmpty: false },
+      { id: 'g10', name: 'Sofia', status: 'maybe', seat: 10, diets: ['lactose'], isEmpty: false },
+      { id: 'g11', name: 'Matteo', status: 'no', seat: 11, diets: [], isEmpty: false },
+      { id: 'g12', name: 'Leo', status: 'yes', seat: 12, diets: ['kid', 'sober'], isEmpty: false }
+    ];
 
-    let state = loadState();
+    function buildDefaultState(dayKey) {
+      const cfg = DAY_CONFIGS[dayKey] || DAY_CONFIGS['24'];
+      return {
+        updatedAt: 0,
+        eventTitle: cfg.defaultTitle,
+        eventTime: cfg.defaultTime,
+        eventAddress: cfg.defaultAddress,
+        guests: JSON.parse(JSON.stringify(BASE_GUESTS)),
+        items: JSON.parse(JSON.stringify(cfg.defaultItems))
+      };
+    }
+
+    let activeDay = localStorage.getItem(ACTIVE_DAY_KEY) === '25' ? '25' : '24';
+    let state = loadState(activeDay);
     let myGuestId = localStorage.getItem(WHOAMI_KEY) || null;
     let isSaving = false;
     let activeTab = 'menu';
@@ -2578,26 +2680,53 @@
     let lastDeletedSnapshot = null;
     let undoTimer = null;
 
-    function normalizeState(raw) {
-      if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    function getDayConfig() {
+      return DAY_CONFIGS[activeDay] || DAY_CONFIGS['24'];
+    }
+
+    function normalizeState(raw, dayKey = activeDay) {
+      const cfg = DAY_CONFIGS[dayKey] || DAY_CONFIGS['24'];
+      if (!raw || typeof raw !== 'object') return buildDefaultState(dayKey);
       const guests = Array.isArray(raw.guests) ? raw.guests : Object.values(raw.guests || {});
       const items = Array.isArray(raw.items) ? raw.items : Object.values(raw.items || {});
       return {
         updatedAt: raw.updatedAt || Date.now(),
-        eventTitle: raw.eventTitle || 'Cena della Vigilia',
-        eventTime: raw.eventTime || 'Dalle 19:30',
-        eventAddress: raw.eventAddress || 'Via Demonte, Milano',
-        guests: guests.length > 0 ? guests.map(g => ({ ...g, isEmpty: Boolean(g.isEmpty) })) : JSON.parse(JSON.stringify(DEFAULT_STATE.guests)),
+        eventTitle: raw.eventTitle || cfg.defaultTitle,
+        eventTime: raw.eventTime || cfg.defaultTime,
+        eventAddress: raw.eventAddress || cfg.defaultAddress,
+        guests: guests.length > 0 ? guests.map(g => ({ ...g, isEmpty: Boolean(g.isEmpty) })) : JSON.parse(JSON.stringify(BASE_GUESTS)),
         items: items
       };
     }
 
-    function loadState() {
+    function loadState(dayKey = activeDay) {
+      const cfg = DAY_CONFIGS[dayKey] || DAY_CONFIGS['24'];
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return normalizeState(JSON.parse(raw));
+        const raw = localStorage.getItem(cfg.storageKey);
+        if (raw) return normalizeState(JSON.parse(raw), dayKey);
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      return buildDefaultState(dayKey);
+    }
+
+    async function switchEventDay(newDay) {
+      if (newDay !== '24' && newDay !== '25') return;
+      if (activeDay === newDay) return;
+
+      activeDay = newDay;
+      localStorage.setItem(ACTIVE_DAY_KEY, activeDay);
+
+      swapMode = false;
+      firstSwapGuestId = null;
+      lastDeletedSnapshot = null;
+      document.getElementById('undo-banner').classList.remove('show');
+      document.getElementById('btn-swap-mode').classList.remove('active-swap');
+      document.getElementById('swap-banner').style.display = 'none';
+
+      state = loadState(activeDay);
+      updateCountdown();
+      renderAll();
+      showToast(activeDay === '24' ? '🎄 Passato al 24 Dicembre (Vigilia)' : '🎅 Passato al 25 Dicembre (Natale)');
+      await pullFromCloud(false);
     }
 
     function setSyncStatus(type, text) {
@@ -2607,10 +2736,11 @@
     }
 
     async function pushToCloud(payload) {
+      const cfg = getDayConfig();
       isSaving = true;
       setSyncStatus('', 'Salvataggio...');
       try {
-        const res = await fetch(FIREBASE_DB_URL, {
+        const res = await fetch(cfg.firebaseUrl, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -2627,15 +2757,19 @@
 
     async function pullFromCloud(notify = false) {
       if (isSaving) return;
+      const reqDay = activeDay;
+      const cfg = DAY_CONFIGS[reqDay];
       try {
-        const res = await fetch(FIREBASE_DB_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        const res = await fetch(cfg.firebaseUrl + '?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const cloudData = await res.json();
+        if (reqDay !== activeDay) return;
+
         if (cloudData && typeof cloudData === 'object') {
-          const normalized = normalizeState(cloudData);
+          const normalized = normalizeState(cloudData, reqDay);
           if (!state.updatedAt || normalized.updatedAt >= state.updatedAt) {
             state = normalized;
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            try { localStorage.setItem(cfg.storageKey, JSON.stringify(state)); } catch (e) {}
             renderAll();
           }
           setSyncStatus('live', '● Live');
@@ -2645,7 +2779,9 @@
           await pushToCloud(state);
         }
       } catch (err) {
-        setSyncStatus('err', 'Errore ' + (err.message || 'Rete'));
+        if (reqDay === activeDay) {
+          setSyncStatus('err', 'Errore ' + (err.message || 'Rete'));
+        }
       }
     }
 
@@ -2654,8 +2790,9 @@
     }
 
     function saveState() {
+      const cfg = getDayConfig();
       state.updatedAt = Date.now();
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(cfg.storageKey, JSON.stringify(state)); } catch (e) {}
       renderAll();
       pushToCloud(state);
     }
@@ -2677,7 +2814,7 @@
 
     function undoLastDelete() {
       if (!lastDeletedSnapshot) return;
-      state = normalizeState(lastDeletedSnapshot);
+      state = normalizeState(lastDeletedSnapshot, activeDay);
       lastDeletedSnapshot = null;
       clearTimeout(undoTimer);
       document.getElementById('undo-banner').classList.remove('show');
@@ -2691,12 +2828,7 @@
     function getMyGuest() {
       if (!myGuestId) return null;
       const g = state.guests.find(x => x.id === myGuestId && !x.isEmpty);
-      if (!g) {
-        myGuestId = null;
-        localStorage.removeItem(WHOAMI_KEY);
-        return null;
-      }
-      return g;
+      return g || null;
     }
 
     function openWhoAmIModal() {
@@ -2827,21 +2959,23 @@
     }
 
     function updateCountdown() {
+      const cfg = getDayConfig();
       const now = new Date();
-      let target = new Date(now.getFullYear(), 11, 24, 19, 30, 0);
-      if (now > new Date(now.getFullYear(), 11, 25, 23, 59, 59)) {
-        target = new Date(now.getFullYear() + 1, 11, 24, 19, 30, 0);
+      let target = new Date(now.getFullYear(), 11, cfg.dayNum, cfg.targetHour, cfg.targetMinute, 0);
+      if (now > new Date(now.getFullYear(), 11, 26, 23, 59, 59)) {
+        target = new Date(now.getFullYear() + 1, 11, cfg.dayNum, cfg.targetHour, cfg.targetMinute, 0);
       }
       const diff = target - now;
       const el = document.getElementById('countdown-pill');
       if (diff <= 0) {
-        el.textContent = '🥂 È la Vigilia! Buon appetito!';
+        el.textContent = cfg.dayNum === 24 ? '🥂 È la Vigilia! Buon appetito!' : '🎅 Buon Natale! Tutti a tavola!';
         return;
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
-      el.textContent = days > 0 ? `⏳ -${days}g ${hours}h` : `⏳ -${hours}h ${mins}m`;
+      const label = cfg.dayNum === 24 ? 'alla Vigilia' : 'a Natale';
+      el.textContent = days > 0 ? `⏳ -${days}g ${hours}h ${label}` : `⏳ -${hours}h ${mins}m ${label}!`;
     }
 
     function switchTab(tab) {
@@ -2879,8 +3013,24 @@
     }
 
     function renderHeader() {
+      const cfg = getDayConfig();
+
+      const btn24 = document.getElementById('btn-day-24');
+      const btn25 = document.getElementById('btn-day-25');
+      btn24.className = 'day-tab-btn' + (activeDay === '24' ? ' active-24' : '');
+      btn25.className = 'day-tab-btn' + (activeDay === '25' ? ' active-25' : '');
+
+      const badge = document.getElementById('brand-badge');
+      badge.textContent = cfg.badgeIcon;
+      badge.className = 'brand-badge' + (activeDay === '25' ? ' day25' : '');
+
+      const hero = document.getElementById('elegant-menu-hero');
+      hero.className = 'elegant-menu-hero' + (activeDay === '25' ? ' hero-day25' : '');
+      document.getElementById('hero-kicker').textContent = `${cfg.dateLabel} • Carta Ufficiale`;
+      document.getElementById('summary-menu-btn-label').textContent = `Carta del Menu Elegante (${cfg.dateLabel})`;
+
       document.getElementById('header-event-title').textContent = state.eventTitle;
-      const timeStr = state.eventTime ? `24 Dic • ${state.eventTime}` : '24 Dicembre';
+      const timeStr = state.eventTime ? `${cfg.shortDate} • ${state.eventTime}` : cfg.dateLabel;
       document.getElementById('header-event-subtitle').textContent = timeStr;
 
       const addr = state.eventAddress || 'Via Demonte, Milano';
@@ -3181,6 +3331,7 @@
     }
 
     function renderGuestsView() {
+      const cfg = getDayConfig();
       const sorted = [...state.guests].sort((a, b) => (a.seat || 99) - (b.seat || 99));
       sorted.forEach((g, idx) => { g.seat = idx + 1; });
 
@@ -3231,7 +3382,7 @@
         <div class="side-seats-col">${leftGuests.map(renderSeatNode).join('')}</div>
         <div class="dining-table-surface">
           <div class="table-runner"></div>
-          <div class="centerpiece-item">🎄 24 Dic</div>
+          <div class="centerpiece-item">${cfg.badgeIcon} ${cfg.shortDate}</div>
           <div class="centerpiece-candle">🕯️</div>
           <div class="centerpiece-item">${yesCount} Presenti</div>
         </div>
@@ -3320,6 +3471,8 @@
     }
 
     function renderSummaryView() {
+      const cfg = getDayConfig();
+
       // 1. RIQUADRO "I MIEI IMPEGNI"
       const me = getMyGuest();
       const myDutiesEl = document.getElementById('my-duties-card');
@@ -3330,7 +3483,7 @@
             <div>
               <div style="font-weight:700; font-size:0.96rem; color:var(--ink);">👤 Chi sei tu?</div>
               <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:2px;">
-                Seleziona il tuo nome per vedere qui il promemoria personale di cosa devi preparare o comprare.
+                Seleziona il tuo nome per vedere qui il promemoria personale per il <strong>${cfg.dateLabel}</strong>.
               </div>
             </div>
             <button class="tool-chip primary-chip" onclick="openWhoAmIModal()">Scegli nome</button>
@@ -3342,7 +3495,7 @@
 
         let dutiesBody = '';
         if (myConfirmed.length === 0) {
-          dutiesBody = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Non hai ancora piatti o acquisti assegnati a tuo nome. Vai su <strong>Portate</strong> per aggiungerne uno!</p>`;
+          dutiesBody = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Non hai ancora piatti o acquisti assegnati per il <strong>${cfg.dateLabel}</strong>. Vai su <strong>Portate</strong> per aggiungerne uno!</p>`;
         } else {
           dutiesBody = myConfirmed.map(it => {
             const actionLabel = it.type === 'cook' ? '👨‍🍳 Prepara' : '🛍️ Compra';
@@ -3364,7 +3517,7 @@
 
         myDutiesEl.innerHTML = `
           <h3 class="panel-title">
-            <span>⭐ I miei impegni (${escapeHtml(me.name)})</span>
+            <span>⭐ I miei impegni • ${cfg.shortDate} (${escapeHtml(me.name)})</span>
             <button class="tool-chip" style="padding:3px 8px; font-size:0.72rem;" onclick="openWhoAmIModal()">Cambia</button>
           </h3>
           ${dutiesBody}
@@ -3395,14 +3548,14 @@
 
       // 3. ORARIO & INDIRIZZO CLICCABILE
       const addr = state.eventAddress || 'Via Demonte, Milano';
-      const timeStr = state.eventTime || 'Dalle 19:30';
+      const timeStr = state.eventTime || cfg.defaultTime;
       document.getElementById('event-location-card').innerHTML = `
         <h3 class="panel-title">
-          <span>📍 Dove e Quando</span>
+          <span>📍 Dove e Quando (${cfg.dateLabel})</span>
           <button class="tool-chip" style="padding:3px 8px; font-size:0.72rem;" onclick="openEventModal()">✎ Modifica</button>
         </h3>
         <div style="font-size:0.9rem; color:var(--ink);">
-          <div>🗓️ <strong>24 Dicembre</strong> • <strong>${escapeHtml(timeStr)}</strong></div>
+          <div>🗓️ <strong>${cfg.dateLabel}</strong> • <strong>${escapeHtml(timeStr)}</strong></div>
           <div style="margin-top:4px; color:var(--ink-muted);">🏠 ${escapeHtml(addr)}</div>
         </div>
         <a class="maps-btn" href="${getMapsUrl(addr)}" target="_blank" rel="noopener">
@@ -3419,7 +3572,7 @@
       if (emptyCats.length > 0) {
         alertBox.innerHTML = `
           <div class="alert-strip">
-            ⚠️ <strong>Portate ancora scoperte:</strong> ${emptyCats.map(c => c.label).join(', ')}.
+            ⚠️ <strong>Portate ancora scoperte (${cfg.shortDate}):</strong> ${emptyCats.map(c => c.label).join(', ')}.
           </div>
         `;
       } else {
@@ -3435,7 +3588,7 @@
       const shopEl = document.getElementById('shopping-list-container');
 
       if (toBuyItems.length === 0) {
-        shopEl.innerHTML = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Nessun prodotto da comprare in sospeso! Tutto ciò che è segnato come "Lo compro io" è già coperto.</p>`;
+        shopEl.innerHTML = `<p style="font-size:0.84rem; color:var(--ink-muted); margin:0;">Nessun prodotto da comprare in sospeso per il ${cfg.dateLabel}! Tutto ciò che è segnato come "Lo compro io" è già coperto.</p>`;
       } else {
         shopEl.innerHTML = toBuyItems.map(it => {
           const cat = CATEGORIES.find(c => c.id === it.category);
@@ -3487,6 +3640,7 @@
     }
 
     function openItemModal(itemId = null, prefillCategory = null) {
+      const cfg = getDayConfig();
       const catSelect = document.getElementById('item-category');
       catSelect.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.label}</option>`).join('');
 
@@ -3499,7 +3653,7 @@
       if (itemId) {
         const item = state.items.find(i => i.id === itemId);
         if (!item) return;
-        document.getElementById('item-modal-title').textContent = 'Modifica Voce';
+        document.getElementById('item-modal-title').textContent = `Modifica Voce (${cfg.shortDate})`;
         document.getElementById('item-id').value = item.id;
         catSelect.value = item.category;
         document.getElementById('item-name').value = item.name;
@@ -3508,7 +3662,7 @@
         selectItemType(item.type);
         delBtn.style.display = 'block';
       } else {
-        document.getElementById('item-modal-title').textContent = 'Aggiungi al Menu';
+        document.getElementById('item-modal-title').textContent = `Aggiungi al Menu (${cfg.shortDate})`;
         document.getElementById('item-id').value = '';
         catSelect.value = prefillCategory || (selectedCategory !== 'all' ? selectedCategory : 'antipasti');
         document.getElementById('item-name').value = '';
@@ -3678,15 +3832,18 @@
     }
 
     function openEventModal() {
+      const cfg = getDayConfig();
+      document.getElementById('event-modal-title').textContent = `Dettagli ${cfg.dateLabel}`;
       document.getElementById('input-event-title').value = state.eventTitle;
-      document.getElementById('input-event-time').value = state.eventTime || 'Dalle 19:30';
-      document.getElementById('input-event-address').value = state.eventAddress || 'Via Demonte, Milano';
+      document.getElementById('input-event-time').value = state.eventTime || cfg.defaultTime;
+      document.getElementById('input-event-address').value = state.eventAddress || cfg.defaultAddress;
       document.getElementById('event-modal').classList.add('open');
     }
 
     function saveEventMeta(e) {
       e.preventDefault();
-      state.eventTitle = document.getElementById('input-event-title').value.trim() || 'Cena della Vigilia';
+      const cfg = getDayConfig();
+      state.eventTitle = document.getElementById('input-event-title').value.trim() || cfg.defaultTitle;
       state.eventTime = document.getElementById('input-event-time').value.trim();
       state.eventAddress = document.getElementById('input-event-address').value.trim();
       closeModal('event-modal');
@@ -3703,6 +3860,7 @@
     }
 
     function openPresentationMode() {
+      const cfg = getDayConfig();
       const overlay = document.getElementById('presentation-overlay');
       const content = document.getElementById('presentation-content');
       const yesCount = state.guests.filter(g => !g.isEmpty && g.status === 'yes').length;
@@ -3731,10 +3889,11 @@
       });
 
       const subLine = [state.eventTime, state.eventAddress].filter(Boolean).join(' • ');
+      const wishGreeting = cfg.dayNum === 24 ? 'Buona Vigilia' : 'Buon Natale';
 
       content.innerHTML = `
         <div style="font-size:0.78rem; letter-spacing:3px; text-transform:uppercase; color:#8B1E24; font-weight:700;">
-          Menu delle Feste • 24 Dicembre
+          Menu delle Feste • ${cfg.dateLabel}
         </div>
         <h1 style="font-size:2.1rem; margin:8px 0 4px; color:#1C1917;">${escapeHtml(state.eventTitle)}</h1>
         <div style="font-size:0.9rem; color:#6B5E57; font-style:italic;">${escapeHtml(subLine)}</div>
@@ -3742,7 +3901,7 @@
         ${coursesHtml || '<p style="font-style:italic; color:#6B5E57;">Nessuna portata confermata nel menu.</p>'}
         <div class="menu-ornament">✦ ❖ ✦</div>
         <div style="font-size:0.82rem; color:#8B1E24; font-weight:700; margin-top:10px;">
-          Buona Vigilia a tutti i ${yesCount} commensali!
+          ${wishGreeting} a tutti i ${yesCount} commensali!
         </div>
       `;
 
@@ -3754,6 +3913,7 @@
     }
 
     function exportMenuImage() {
+      const cfg = getDayConfig();
       const yesCount = state.guests.filter(g => !g.isEmpty && g.status === 'yes').length;
       const activeCourses = CATEGORIES.map(cat => ({
         label: cat.label.toUpperCase(),
@@ -3773,7 +3933,7 @@
       ctx.fillStyle = '#FCF9F2';
       ctx.fillRect(0, 0, W, H);
 
-      ctx.strokeStyle = '#8B1E24';
+      ctx.strokeStyle = cfg.dayNum === 24 ? '#8B1E24' : '#1B4332';
       ctx.lineWidth = 10;
       ctx.strokeRect(28, 28, W - 56, H - 56);
 
@@ -3782,9 +3942,9 @@
       ctx.strokeRect(46, 46, W - 92, H - 92);
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#8B1E24';
+      ctx.fillStyle = cfg.dayNum === 24 ? '#8B1E24' : '#1B4332';
       ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('MENU DELLE FESTE  •  24 DICEMBRE', W / 2, 112);
+      ctx.fillText(`MENU DELLE FESTE  •  ${cfg.dateLabel.toUpperCase()}`, W / 2, 112);
 
       ctx.fillStyle = '#1C1917';
       ctx.font = 'bold 54px Georgia, serif';
@@ -3807,7 +3967,7 @@
         ctx.fillText('Nessuna portata ancora confermata nel menu.', W / 2, y + 60);
       } else {
         activeCourses.forEach(course => {
-          ctx.fillStyle = '#8B1E24';
+          ctx.fillStyle = cfg.dayNum === 24 ? '#8B1E24' : '#1B4332';
           ctx.font = 'bold 26px Georgia, serif';
           ctx.fillText(course.label, W / 2, y);
 
@@ -3851,18 +4011,21 @@
       ctx.font = '24px Georgia, serif';
       ctx.fillText('✦   ❖   ✦', W / 2, footerY - 38);
 
-      ctx.fillStyle = '#8B1E24';
+      ctx.fillStyle = cfg.dayNum === 24 ? '#8B1E24' : '#1B4332';
       ctx.font = 'bold 22px Georgia, serif';
-      ctx.fillText(`Buona Vigilia a tutti i ${yesCount} commensali!`, W / 2, footerY);
+      const wishGreeting = cfg.dayNum === 24 ? 'Buona Vigilia' : 'Buon Natale';
+      ctx.fillText(`${wishGreeting} a tutti i ${yesCount} commensali!`, W / 2, footerY);
 
       const link = document.createElement('a');
-      link.download = 'menu-24-dicembre.png';
+      link.download = `menu-${cfg.dayNum}-dicembre.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
-      showToast('Foto del Menu elegante salvata!');
+      showToast(`Foto del Menu (${cfg.dateLabel}) salvata!`);
     }
 
     function openPlaceCards() {
+      const cfg = getDayConfig();
+      const wishGreeting = cfg.dayNum === 24 ? 'Buona Vigilia!' : 'Buon Natale!';
       const activeGuests = [...state.guests]
         .filter(g => !g.isEmpty && g.status !== 'no')
         .sort((a, b) => (a.seat || 99) - (b.seat || 99));
@@ -3871,17 +4034,17 @@
       grid.innerHTML = activeGuests.map(g => `
         <div class="place-card-tent">
           <div class="tent-top">
-            <div style="font-size:1.1rem;">🎄</div>
+            <div style="font-size:1.1rem;">${cfg.badgeIcon}</div>
             <div style="font-family:'Playfair Display',serif; font-weight:700; color:#8B1E24; font-size:1rem;">
-              Buona Vigilia!
+              ${wishGreeting}
             </div>
-            <div style="font-size:0.72rem; color:#6B5E57;">${escapeHtml(state.eventTitle)} • 24 Dicembre</div>
+            <div style="font-size:0.72rem; color:#6B5E57;">${escapeHtml(state.eventTitle)} • ${cfg.dateLabel}</div>
           </div>
           <div class="tent-fold-line">✂ - - - - PIEGARE QUI - - - - ✂</div>
           <div class="tent-bottom">
             <div class="tent-seat-label">Posto N° ${g.seat}</div>
             <div class="tent-guest-name">${escapeHtml(g.name)}</div>
-            <div style="color:#C5A059; font-size:0.85rem;">✦ 🎄 ✦</div>
+            <div style="color:#C5A059; font-size:0.85rem;">✦ ${cfg.badgeIcon} ✦</div>
           </div>
         </div>
       `).join('');
@@ -3894,11 +4057,12 @@
     }
 
     function copyWhatsAppSummary() {
+      const cfg = getDayConfig();
       const realGuests = state.guests.filter(g => !g.isEmpty);
       const yesGuests = realGuests.filter(g => g.status === 'yes');
       const maybeGuests = realGuests.filter(g => g.status === 'maybe');
 
-      let text = `🎄 *${state.eventTitle.toUpperCase()}*\n`;
+      let text = `${cfg.badgeIcon} *${state.eventTitle.toUpperCase()} (${cfg.dateLabel.toUpperCase()})*\n`;
       if (state.eventTime) text += `🕒 *Orario:* ${state.eventTime}\n`;
       if (state.eventAddress) text += `📍 *Dove:* ${state.eventAddress} (${getMapsUrl(state.eventAddress)})\n`;
 
@@ -3934,7 +4098,7 @@
       });
 
       navigator.clipboard.writeText(text).then(() => {
-        showToast('Menu copiato! Incollalo su WhatsApp');
+        showToast(`Menu del ${cfg.dateLabel} copiato! Incollalo su WhatsApp`);
       }).catch(() => {
         alert(text);
       });
@@ -3942,7 +4106,7 @@
 
     function initPWA() {
       const manifest = {
-        name: 'Natale 2026 • Vigilia',
+        name: 'Natale 2026 • 24 & 25 Dicembre',
         short_name: 'Natale 2026',
         start_url: '.',
         display: 'standalone',
